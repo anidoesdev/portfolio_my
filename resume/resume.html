@@ -1,0 +1,139 @@
+<!doctype html>
+<!--
+  Source for public/anika-jain-resume.pdf. Edit this, then rebuild:
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu
+      --no-pdf-header-footer --print-to-pdf=d:/portfolio_my/public/anika-jain-resume.pdf file:///d:/portfolio_my/resume/resume.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anika Jain - Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 8.4pt;
+    line-height: 1.42;
+    color: #222;
+    padding: 16pt 25pt 12pt 27pt;
+    width: 595pt;
+  }
+  a { color: inherit; }
+  b { font-weight: 700; }
+
+  header { text-align: center; }
+  h1 { font-size: 19.5pt; line-height: 1.15; letter-spacing: 0.01em; color: #222; }
+  .contact { color: #666; }
+  .contact a { color: #666; text-decoration: underline; }
+
+  .summary { margin-top: 7pt; }
+
+  h2 {
+    margin-top: 8pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.75pt solid #222;
+    font-size: 8.4pt;
+    text-transform: uppercase;
+    color: #222;
+  }
+  .entry { margin: 4pt 0 0 5pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row b, .row .r { white-space: nowrap; }
+  .r { font-weight: 700; }
+  ul { margin: 1pt 0 0 22pt; }
+  li { padding-left: 2pt; }
+  .client { font-style: italic; }
+  .ext { display: inline-block; width: 7pt; height: 7pt; margin-left: 3pt; vertical-align: 0; }
+  .skills p, .award p { margin-left: 5pt; }
+  .skills { margin-top: 4pt; }
+  .award p.d { margin-left: 13pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ANIKA JAIN</h1>
+  <p class="contact">India • anidoesdev@gmail.com • (+91)9479841177 • <a href="https://www.linkedin.com/in/anidoesdev/">linkedin.com/in/anidoesdev</a></p>
+  <p class="contact"><a href="https://github.com/anidoesdev">github.com/anidoesdev</a> &nbsp;•&nbsp; <a href="https://anidoes.dev">anidoes.dev</a></p>
+</header>
+
+<p class="summary"><b>Full Stack AI Engineer</b> bridging <b>applied AI research</b> and <b>product development</b> by building scalable <b>ML pipelines</b>, enterprise <b>RAG systems</b>, and production-ready <b>full-stack applications.</b></p>
+
+<h2>Work Experience</h2>
+
+<div class="entry">
+  <div class="row"><b>Freelance Web &amp; AI Automation Engineer</b><span class="r">Sep 2026 - Present</span></div>
+  <div class="row"><b>Self-employed</b><span class="r">Remote</span></div>
+  <ul>
+    <li><span class="client">Australian client (confidential):</span> Optimising an <b>AI agent</b> inside a <b>production web application</b> for <b>reliability, accuracy and cost</b></li>
+    <li><span class="client">Mystical Numbers (India):</span> Designed and built the business <b>website</b> from scratch, with <b>SEO</b> and <b>mobile-first design</b></li>
+    <li><span class="client">Mystical Numbers:</span> Built a <b>paid registration funnel</b>: ad → landing page → <b>Razorpay</b> payment → instant WhatsApp group access, with the post-payment flow automated via <b>n8n/Make</b> and <b>Meta Pixel</b> tracking</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><b>Full Stack Engineer</b><span class="r">Jun 2026 - Aug 2026</span></div>
+  <div class="row"><b>WREN</b><span class="r">United Kingdom</span></div>
+  <ul>
+    <li><b>Sole engineer</b> on a contracted <b>MVP</b> build for a UK children's sleep product: <b>Next.js PWA</b> + <b>Supabase/Postgres</b>, shipped ahead of a <b><span style="white-space:nowrap">50-family</span> validation study</b></li>
+    <li>Designed the <b>data model</b> and <b>rules engine</b> converting nightly parent logs into one <b>human-reviewed weekly recommendation</b></li>
+    <li>Enforced <b>consent, age gating, and row-level security (RLS)</b> at the <b>database layer</b>; built <b>export, revoke, and wipe</b> flows for <b>UK GDPR</b> and <b>Children's Code</b> compliance</li>
+    <li>Built the <b>operator review console</b> and the app's shared <b>design-system components</b></li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><b>Data Science Trainee</b><span class="r">Dec 2025 - May 2026</span></div>
+  <div class="row"><b>Infosys</b><span class="r">Mysore</span></div>
+  <ul>
+    <li>Tuned <b>loss functions and optimizers</b> for custom ML models using <b>linear algebra, calculus and probability</b>, improving accuracy over baselines</li>
+    <li>Trained deep learning models in <b>PyTorch</b> and <b>TensorFlow</b>, optimising the training loop to cut training time on large datasets</li>
+    <li>Built an <b>end-to-end AI research pipeline</b> automating pattern extraction from unstructured scientific data</li>
+    <li>Implemented <b>graph neural networks</b> directly from research papers for highly relational data</li>
+    <li>Built <b>data ingestion and feature engineering</b> workflows; ran <b>hyperparameter tuning and ablation studies</b> to set reliable baselines</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <div class="row"><b>Papyrus (Scientific RAG Assistant)<a href="https://papyrus.anidoes.dev"><svg class="ext" viewBox="0 0 12 12" fill="none" stroke="#666" stroke-width="1.1"><path d="M5 2H2v8h8V7M7 1.5h3.5V5M10.5 1.5 5.5 6.5"/></svg></a></b><span class="r">May 2026</span></div>
+  <ul>
+    <li>Built a full-stack <b>Retrieval-Augmented Generation (RAG)</b> system for scientific literature Q&amp;A, enabling users to ask natural-language questions and receive <b>cited, grounded answers</b> backed by source documents</li>
+    <li>Implemented <b>hybrid retrieval</b> combining dense <b>vector search</b> (OpenAI text-embedding-3-small + <b>pgvector</b>) with keyword search, fused via <b>Reciprocal Rank Fusion (RRF)</b> for improved ranking accuracy</li>
+    <li>Engineered a <b>multi-stage pipeline</b>: PDF ingestion → <b>LangChain</b> chunking → embedding → pgvector indexing → hybrid retrieval → <b>LLM reranking</b> (scored 0–10) → answer synthesis with inline citations</li>
+    <li>Integrated <b>Google OAuth 2.0 + JWT</b> authentication with role-based access control, gating upload/delete operations to authenticated users</li>
+    <li>Reduced redundant LLM calls with <b>Redis caching</b> (1-hour TTL), serving repeated queries from cache without re-running retrieval</li>
+    <li>Containerized the full stack using <b>Docker Compose</b> PostgreSQL, Redis, FastAPI (Uvicorn), and Next.js with an <b>Nginx</b> reverse proxy for production deployment</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+
+<div class="skills">
+  <p><b>Programming Languages:</b> Python, TypeScript, JavaScript, C++</p>
+  <p><b>AI &amp; Machine Learning:</b> PyTorch, TensorFlow, Scikit-learn, Neural Network Architectures</p>
+  <p><b>Generative AI &amp; LLMs:</b> Retrieval-Augmented Generation (RAG), Vector Embeddings, LLM Orchestration, Prompt Engineering</p>
+  <p><b>MLOps &amp; Deployment:</b> Docker, CI/CD for ML, Model Serving (vLLM, TorchServe), Cloud AI Services, MLflow, Weights &amp; Biases</p>
+  <p><b>Full-Stack &amp; Databases:</b> React.js, Node.js, Express.js, PostgreSQL, Vector Databases (pgvector, Pinecone), RESTful APIs</p>
+  <p><b>Management &amp; Tools:</b> Git, GitHub, Linux/Unix CLI, Model Evaluation &amp; Hyperparameter Tuning</p>
+</div>
+
+<h2>Education</h2>
+
+<div class="entry">
+  <div class="row"><b>B.Tech Computer Science and Engineering, AIML Specialization</b><span class="r">Nov 2021 - Jun 2025</span></div>
+  <div class="row"><span>Lakshmi Narain College Of Technology, Bhopal, India</span><span><b>GPA:</b> 7.86</span></div>
+</div>
+
+<h2>Awards</h2>
+
+<div class="entry award">
+  <div class="row"><span><b>Graduate Aptitude Test in Engineering (GATE)</b> by <b>Department of Higher Education, India</b></span><span class="r">Feb 2026</span></div>
+  <p class="d">All India Rank 5472 out of 69242 in Data Science and Artificial Intelligence (DA) branch.</p>
+</div>
+
+</body>
+</html>

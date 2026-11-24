@@ -2,7 +2,7 @@ import Image from "next/image";
 import Visitors from "./Visitors";
 import footer from "@/images/footer.jpg";
 
-const EMAIL = "anikajain1307@gmail.com";
+const EMAIL = "anidoesdev@gmail.com";
 
 /* The handle is shown, not hidden behind a word like "GitHub". A reader
    who wants to check where a link goes before clicking it can read it
@@ -100,6 +100,11 @@ export default function Contact() {
         <div className="contact-actions">
           <a className="contact-cta" href={`mailto:${EMAIL}`}>
             Say hello
+            <span className="arrow" aria-hidden="true">▸</span>
+          </a>
+
+          <a className="contact-cta" data-tone="ghost" href="/freelance#book">
+            Book a call
             <span className="arrow" aria-hidden="true">▸</span>
           </a>
 

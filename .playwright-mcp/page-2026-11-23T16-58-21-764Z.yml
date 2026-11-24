@@ -1,0 +1,118 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - link "Portfolio" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e6]: ◂
+        - text: Portfolio
+      - paragraph [ref=e7]: Freelance · Anika Jain
+      - heading "Work with me" [level=1] [ref=e8]
+      - paragraph [ref=e9]: I build AI agents, automation workflows and full-stack web apps for small businesses and startups, and take them from idea to something people pay for.
+      - generic [ref=e10]:
+        - link "Book a free call" [ref=e11] [cursor=pointer]:
+          - /url: "#book"
+          - text: Book a free call
+          - generic [aria-hidden] [ref=e12]: ▸
+        - link "Email me" [ref=e13] [cursor=pointer]:
+          - /url: mailto:anikajain1307@gmail.com
+          - text: Email me
+          - generic [aria-hidden] [ref=e14]: ↗
+    - generic [ref=e16]:
+      - heading "What I build" [level=2] [ref=e17]
+      - list [ref=e18]:
+        - listitem [ref=e19]:
+          - heading "AI agents & AI features" [level=3] [ref=e20]
+          - paragraph [ref=e21]: Agents, RAG and LLM features built into your product, and tuned for reliability, accuracy and cost once they are live.
+          - list [ref=e22]:
+            - listitem [ref=e23]: Agents
+            - listitem [ref=e24]: RAG
+            - listitem [ref=e25]: LLM APIs
+            - listitem [ref=e26]: Fine-tuning
+        - listitem [ref=e27]:
+          - heading "Full-stack web apps" [level=3] [ref=e28]
+          - paragraph [ref=e29]: "From idea to launch: product websites, dashboards and SaaS apps with auth, databases, payments and deployment."
+          - list [ref=e30]:
+            - listitem [ref=e31]: Next.js
+            - listitem [ref=e32]: TypeScript
+            - listitem [ref=e33]: FastAPI
+            - listitem [ref=e34]: Postgres
+        - listitem [ref=e35]:
+          - heading "Automation workflows" [level=3] [ref=e36]
+          - paragraph [ref=e37]: "The manual work behind your business, automated: payments, emails, sheets, WhatsApp and CRM steps that run on their own."
+          - list [ref=e38]:
+            - listitem [ref=e39]: n8n / Make
+            - listitem [ref=e40]: Razorpay
+            - listitem [ref=e41]: Webhooks
+            - listitem [ref=e42]: Google Sheets
+    - generic [ref=e44]:
+      - heading "Client work" [level=2] [ref=e45]
+      - article [ref=e46]:
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: Mystical Numbers · India
+            - heading "Website, paid class funnel & automation" [level=3] [ref=e50]
+          - generic [ref=e51]: Live
+        - paragraph [ref=e52]: A numerology and tarot coach needed a professional web presence and a way to sell paid classes without handling every registration by hand.
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - term [ref=e55]: Website
+            - definition [ref=e56]: "Designed and built from scratch: services, credentials, testimonials, SEO and mobile-first design."
+          - generic [ref=e57]:
+            - term [ref=e58]: Funnel
+            - definition [ref=e59]: Ad → landing page → Razorpay payment → instant WhatsApp group access and a confirmation email.
+          - generic [ref=e60]:
+            - term [ref=e61]: Automation
+            - definition [ref=e62]: Every registration logged to Google Sheets and confirmed by email automatically, via n8n/Make, with no manual work for the client.
+          - generic [ref=e63]:
+            - term [ref=e64]: Ads
+            - definition [ref=e65]: Meta Pixel with Purchase-event tracking, so campaigns optimise for actual sales.
+      - article [ref=e66]:
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: Australian client · Confidential
+            - heading "AI agent optimisation" [level=3] [ref=e70]
+          - generic [ref=e71]: Ongoing
+        - paragraph [ref=e72]: Optimising an AI agent inside the client's production web application for reliability, accuracy and cost.
+    - generic [ref=e74]:
+      - heading "How I work" [level=2] [ref=e75]
+      - list [ref=e76]:
+        - listitem [ref=e77]:
+          - generic [ref=e78]: "01"
+          - heading "Discovery call" [level=3] [ref=e79]
+          - paragraph [ref=e80]: 15 minutes to understand what you need and whether I am the right fit.
+        - listitem [ref=e81]:
+          - generic [ref=e82]: "02"
+          - heading "Proposal & quote" [level=3] [ref=e83]
+          - paragraph [ref=e84]: A clear scope, timeline and price, in writing, before any work starts.
+        - listitem [ref=e85]:
+          - generic [ref=e86]: "03"
+          - heading "Build" [level=3] [ref=e87]
+          - paragraph [ref=e88]: Regular updates and working previews, so there are no surprises at the end.
+        - listitem [ref=e89]:
+          - generic [ref=e90]: "04"
+          - heading "Launch & handover" [level=3] [ref=e91]
+          - paragraph [ref=e92]: Deployed, documented and handed over, with support after launch.
+    - generic [ref=e94]:
+      - heading "Questions" [level=2] [ref=e95]
+      - generic [ref=e96]:
+        - group [ref=e97]:
+          - generic "How long does a project take? +" [ref=e98] [cursor=pointer]
+        - group [ref=e99]:
+          - generic "How is pricing done? +" [ref=e100] [cursor=pointer]
+        - group [ref=e101]:
+          - generic "Do you work with clients outside India? +" [ref=e102] [cursor=pointer]
+        - group [ref=e103]:
+          - generic "Can you work on an existing product? +" [ref=e104] [cursor=pointer]
+    - generic [ref=e106]:
+      - paragraph [ref=e107]: Free · 15 minutes
+      - heading "Book a call" [level=2] [ref=e108]
+      - paragraph [ref=e109]: Tell me what you are building. If I am not the right fit, I will say so on the call.
+      - paragraph [ref=e112]:
+        - text: Calendar not loading?
+        - link "Open the booking page" [ref=e113] [cursor=pointer]:
+          - /url: https://cal.com/anidoesdev/15min
+        - text: or write to
+        - link "anikajain1307@gmail.com" [ref=e114] [cursor=pointer]:
+          - /url: mailto:anikajain1307@gmail.com
+        - text: .
+  - alert [ref=e115]

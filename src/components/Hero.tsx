@@ -31,6 +31,7 @@ const plate = [
   {
     term: "Status",
     detail: "Freelance · Open to full-time roles",
+    href: "/freelance",
   },
   {
     term: "Source",
@@ -116,7 +117,12 @@ export default function Hero() {
               <dt>{term}</dt>
               <dd>
                 {href ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={href}
+                    {...(href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
                     {detail}
                   </a>
                 ) : (
