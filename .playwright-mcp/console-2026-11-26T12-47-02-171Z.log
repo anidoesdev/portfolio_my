@@ -1,0 +1,27 @@
+[    4597ms] [WARNING] The resource http://localhost:3100/_next/static/chunks/0g4~2whs52-7r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3100/freelance?v=22:1
+[   35265ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=PMOTjCIw7Isk-Aax:1
+[   35265ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=oCTEOEWVHIhmF1Kw:1
+[   35266ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=dWMHsl8bq8BbPhe5:1
+[   35269ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=rO3k-DwfC-xPepGp:1
+[   38275ms] [WARNING] The resource http://localhost:3100/_next/static/chunks/0g4~2whs52-7r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3100/freelance?v=22:1
+[   67719ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=oCTEOEWVHIhmF1Kw:1
+[   67722ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=dWMHsl8bq8BbPhe5:1
+[   67722ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=rO3k-DwfC-xPepGp:1
+[   68268ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=PU5_S_W6U7VZdsVR:1
+[   68268ms] [ERROR] Failed to fetch RSC payload for http://localhost:3100/. Falling back to browser navigation. TypeError: Failed to fetch
+    at T (http://localhost:3100/_next/static/chunks/0imr3j_iy8.ac.js:1:100775)
+    at async m (http://localhost:3100/_next/static/chunks/0imr3j_iy8.ac.js:1:98911)
+    at async U (http://localhost:3100/_next/static/chunks/0imr3j_iy8.ac.js:1:110041) @ http://localhost:3100/_next/static/chunks/0imr3j_iy8.ac.js:1
+[   68279ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=PMOTjCIw7Isk-Aax:1
+[   73815ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   73845ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   76066ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   76672ms] [LOG] [Fast Refresh] done in 706ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   76847ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   76868ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   81283ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   81973ms] [LOG] [Fast Refresh] done in 741ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   82090ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   82253ms] [LOG] [Fast Refresh] done in 265ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   82368ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478
+[   82417ms] [LOG] [Fast Refresh] done in 152ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2478

@@ -3319,41 +3319,126 @@ button.glass-badge:active {
   padding-inline: 1.5rem;
 }
 
-.fl-hero,
 .fl-book {
   background:
     radial-gradient(ellipse 80% 70% at 30% 20%, rgba(77, 117, 38, 0.35), transparent 70%),
     linear-gradient(180deg, #1d3524, var(--fl-dark));
   color: var(--cloud);
 }
+
+/* ---- Intro: the painting fills the whole screen ------------------
+   A cottage, a path and a river at sunset, dimmed all over so the
+   light copy in the centre reads cleanly. Leaf green for the accent. */
+.fl {
+  --fl-leaf: #6baf5d;
+  --fl-leaf-deep: #4f8f43;
+  --fl-clay: #b57a4e;
+}
 .fl-hero {
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  min-height: 88vh;
-  min-height: 88svh;
-  padding-block: 5rem 6rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--cloud);
 }
-/* The artwork is portrait, so on a wide band `cover` shows one
-   horizontal slice of it. Anchored near the top, that slice is the
-   open blossoms against the sky rather than bare stems. */
-.fl-hero-field {
+.fl-hero-bg {
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: center 45%;
 }
-/* A navy wash rather than the site's forest green: green over this
-   blue sky turns it muddy. Heavier on the left under the copy, almost
-   clear on the right so the sky and clouds keep their colour. */
-.fl-hero-dim {
+/* The whole picture dimmed, a little more in an oval behind the copy. */
+.fl-hero::before {
+  content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(90deg, rgba(8, 24, 48, 0.72) 0%, rgba(8, 24, 48, 0.45) 45%, rgba(8, 24, 48, 0.08) 85%),
-    linear-gradient(180deg, rgba(8, 24, 48, 0.25) 0%, rgba(8, 24, 48, 0) 35%, rgba(8, 24, 48, 0) 70%, rgba(8, 24, 48, 0.35) 100%);
+    radial-gradient(ellipse 45% 40% at 50% 48%, rgba(10, 20, 24, 0.35), rgba(10, 20, 24, 0) 100%),
+    rgba(10, 20, 24, 0.45);
 }
-.fl-hero > .fl-wrap {
+.fl-hero-copy {
   position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  padding: 4rem 1.5rem 5rem;
+}
+.fl-hero .fl-back {
+  position: absolute;
+  top: 1.75rem;
+  left: max(1.5rem, calc((100vw - 64rem) / 2 + 1.5rem));
+  margin: 0;
+  color: rgba(255, 253, 246, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+.fl-hero .fl-back:hover {
+  color: #fff;
+}
+.fl-hero .fl-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+.fl-hero .fl-title {
+  margin-top: 1rem;
+  font-size: clamp(3.6rem, 10vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.fl-title-accent {
+  display: block;
+  color: #c4ec8a;
+}
+.fl-hero .fl-lede {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  color: rgba(255, 253, 246, 0.95);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+.fl-hero .fl-actions {
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+.fl-hero .fl-cta {
+  border: 0;
+  border-radius: 10px;
+  background: var(--fl-leaf-deep);
+  color: #fff;
+  font-size: 1.2rem;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.6);
+}
+.fl-hero .fl-cta:hover {
+  background: #427a38;
+  color: #fff;
+}
+/* Secondary actions as frosted glass, readable over any part of the
+   painting. */
+.fl-hero .fl-cta[data-tone="ghost"] {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.fl-hero .fl-cta[data-tone="ghost"]:hover {
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.fl-hero .fl-cta:focus-visible,
+.fl-hero .fl-back:focus-visible {
+  outline-color: #fff;
 }
 .fl-book {
   position: relative;
@@ -3362,7 +3447,7 @@ button.glass-badge:active {
 }
 .fl-book-field {
   object-fit: cover;
-  object-position: center;
+  object-position: center 40%;
 }
 /* Darkens the photograph enough for cream text, heavier on the left
    where the heading sits and at the foot under the fallback line. */
@@ -3507,7 +3592,7 @@ button.glass-badge:active {
   display: grid;
   gap: 1rem;
 }
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .fl-services {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -3532,6 +3617,212 @@ button.glass-badge:active {
   font-size: 0.6875rem;
   letter-spacing: 0.03em;
   color: var(--meadow-deep);
+}
+
+/* ---- Service catalog: one card per layer, services listed inside -- */
+.fl-intro {
+  max-width: 40rem;
+  margin: -1rem 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--muted-fg);
+}
+.fl-svcs {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+.fl-svcs > li {
+  padding-block: 0.85rem;
+  border-bottom: 1px dashed var(--border);
+}
+.fl-svcs > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.fl-svc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.fl-svc-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+.fl-svc-days {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted-fg);
+}
+.fl-svc-body {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--muted-fg);
+}
+.fl-svc-price {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--terracotta-ink);
+}
+
+/* ---- Package picker ------------------------------------------- */
+.fl-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (min-width: 860px) {
+  .fl-picks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.fl-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--case-edge);
+  border-radius: var(--r-md);
+  background: rgba(255, 253, 246, 0.55);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.fl-pick:hover {
+  border-color: var(--terracotta);
+}
+.fl-pick[aria-selected="true"] {
+  border-color: var(--forest);
+  background: var(--fl-dark);
+}
+.fl-pick:focus-visible,
+.fl-ask:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+.fl-pick-label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+.fl-pick-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--muted-fg);
+}
+.fl-pick[aria-selected="true"] .fl-pick-label {
+  color: var(--fl-lit);
+}
+.fl-pick[aria-selected="true"] .fl-pick-hint {
+  color: rgba(255, 253, 246, 0.78);
+}
+
+.fl-tiers {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 860px) {
+  .fl-tiers {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+.fl-tier {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+}
+.fl-tier[data-featured] {
+  border-color: var(--terracotta);
+  box-shadow:
+    inset 0 0 0 1px var(--terracotta),
+    0 2px 0 rgba(82, 72, 58, 0.18),
+    0 18px 32px -18px rgba(133, 73, 42, 0.5);
+}
+.fl-tier-kind {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+}
+.fl-tier[data-featured] .fl-tier-kind {
+  color: var(--terracotta-ink);
+}
+.fl-tier[data-featured] .fl-tier-kind::before {
+  content: "★ ";
+}
+.fl-tier-price {
+  margin-top: 0.6rem;
+  font-family: var(--font-crt);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--forest);
+}
+.fl-tier-list {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 1rem 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.fl-tier-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted-fg);
+}
+.fl-tier-list li::before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  color: var(--meadow-deep);
+  font-weight: 600;
+}
+.fl-ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.45rem 1rem 0.5rem;
+  border: 1px solid var(--forest);
+  border-radius: var(--r-sm);
+  font-family: var(--font-crt);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.fl-ask:hover,
+.fl-tier[data-featured] .fl-ask {
+  background: var(--fl-dark);
+  color: var(--fl-lit);
+}
+.fl-note {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--muted-fg);
 }
 
 .fl-case {
@@ -3714,4 +4005,145 @@ button.glass-badge:active {
 }
 .fl-fallback a {
   color: var(--fl-lit);
+}
+
+/* ================================================================
+   /freelance polish: every section gets the same finish as the
+   package cards. Appended last so these refine the base rules above.
+   ================================================================ */
+
+/* What I build: compact rows, name left and price right, like a menu. */
+.fl-services {
+  align-items: stretch;
+}
+.fl-card {
+  padding: 1.6rem 1.5rem 1.2rem;
+}
+.fl-card .fl-step-n {
+  font-size: 2.2rem;
+  color: var(--terracotta);
+}
+.fl-card .fl-body {
+  min-height: 3.4em;
+}
+.fl-svcs {
+  margin-top: 1rem;
+}
+.fl-svcs > li.fl-svc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-inline: -0.6rem;
+  padding: 0.6rem 0.6rem;
+  border-bottom: 1px dashed var(--border);
+  border-radius: var(--r-sm);
+  cursor: help;
+  transition: background 0.15s ease;
+}
+.fl-svcs > li.fl-svc-head:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.6rem;
+}
+.fl-svcs > li.fl-svc-head:hover {
+  background: rgba(77, 117, 38, 0.08);
+}
+.fl-svc-name {
+  font-size: 0.82rem;
+}
+.fl-svcs .fl-svc-price {
+  flex: none;
+  margin-top: 0;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* Client work: two cards side by side, highlights as tinted pills. */
+@media (min-width: 900px) {
+  .fl-section .fl-wrap:has(> .fl-case) {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .fl-section .fl-wrap:has(> .fl-case) > .fl-h2 {
+    grid-column: 1 / -1;
+  }
+  .fl-case + .fl-case {
+    margin-top: 0;
+  }
+}
+.fl-case {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem;
+}
+.fl-case .fl-tags {
+  margin-top: 1.2rem;
+  padding-top: 0;
+}
+.fl-case .fl-tags li {
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(77, 117, 38, 0.1);
+  font-size: 0.72rem;
+  color: var(--forest);
+}
+
+/* How I work: four numbered cards joined by a thin rule. */
+.fl-steps {
+  position: relative;
+  counter-reset: none;
+}
+.fl-steps li {
+  position: relative;
+  padding: 1.3rem 1.2rem 1.2rem;
+  border: 1px solid var(--case-edge);
+  border-top: 1px solid var(--case-edge);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, rgba(255, 253, 246, 0.94), rgba(238, 234, 221, 0.9));
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 rgba(82, 72, 58, 0.14),
+    0 14px 26px -20px rgba(39, 74, 48, 0.4);
+}
+.fl-steps .fl-step-n {
+  font-size: 2rem;
+}
+.fl-steps .fl-body {
+  margin-top: 0.35rem;
+}
+@media (min-width: 768px) {
+  .fl-steps li:not(:last-child)::after {
+    content: "▸";
+    position: absolute;
+    top: 50%;
+    right: -1.05rem;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--terracotta);
+  }
+}
+
+/* Questions: one card holding the list. */
+.fl-faq {
+  max-width: 46rem;
+  padding: 0.4rem 1.4rem;
+  border: 1px solid var(--case-edge);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, rgba(255, 253, 246, 0.94), rgba(238, 234, 221, 0.9));
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 rgba(82, 72, 58, 0.14),
+    0 14px 26px -20px rgba(39, 74, 48, 0.4);
+}
+.fl-faq details:last-child {
+  border-bottom: 0;
+}
+.fl-faq summary {
+  cursor: pointer;
+}
+.fl-faq summary:hover {
+  color: var(--terracotta-ink);
 }

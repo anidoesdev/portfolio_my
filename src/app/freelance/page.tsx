@@ -2,17 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CalEmbed from "@/components/CalEmbed";
+import PackagePicker from "@/components/PackagePicker";
+import { layers, price } from "@/components/freelanceCatalog";
 import footer from "@/images/freelance-footer.jpg";
 import heroArt from "@/images/freelance-hero.jpg";
 
 export const metadata: Metadata = {
   title: "Freelance — Anika Jain",
   description:
-    "Hire Anika Jain for AI agents, automation workflows and full-stack web apps. See client work and book a free 15-minute call.",
+    "Websites, AI assistants and automations for any business, with packages and starting prices. See client work and book a free 15-minute call.",
 };
 
 const EMAIL = "anidoesdev@gmail.com";
 const CAL_URL = "https://cal.com/anidoesdev/15min";
+
+/* Your WhatsApp number, digits only with the country code
+   (e.g. "919812345678"). While it is empty, the package buttons open
+   an email instead and the WhatsApp button is not shown. */
+const WHATSAPP = "";
 
 /* Paste a YouTube link (unlisted is fine) to show the walkthrough on
    the Mystical Numbers case study. Left empty, the video block is not
@@ -24,47 +31,29 @@ function youtubeEmbed(url: string): string | null {
   return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
 }
 
-const services = [
-  {
-    name: "AI agents & AI features",
-    body: "Agents, RAG and LLM features built into your product, and tuned for reliability, accuracy and cost once they are live.",
-    tags: ["Agents", "RAG", "LLM APIs", "Fine-tuning"],
-  },
-  {
-    name: "Full-stack web apps",
-    body: "From idea to launch: product websites, dashboards and SaaS apps with auth, databases, payments and deployment.",
-    tags: ["Next.js", "TypeScript", "FastAPI", "Postgres"],
-  },
-  {
-    name: "Automation workflows",
-    body: "The manual work behind your business, automated: payments, emails, sheets, WhatsApp and CRM steps that run on their own.",
-    tags: ["n8n / Make", "Razorpay", "Webhooks", "Google Sheets"],
-  },
-];
-
 const steps = [
-  { n: "01", name: "Discovery call", body: "15 minutes to understand what you need and whether I am the right fit." },
-  { n: "02", name: "Proposal & quote", body: "A clear scope, timeline and price, in writing, before any work starts." },
-  { n: "03", name: "Build", body: "Regular updates and working previews, so there are no surprises at the end." },
-  { n: "04", name: "Launch & handover", body: "Deployed, documented and handed over, with support after launch." },
+  { n: "01", name: "Free call", body: "15 minutes on what you need." },
+  { n: "02", name: "Fixed quote", body: "Scope, timeline and price in writing." },
+  { n: "03", name: "Build", body: "Working previews as it comes together." },
+  { n: "04", name: "Launch", body: "Live, handed over, supported." },
 ];
 
 const faqs = [
   {
-    q: "How long does a project take?",
-    a: "It depends on scope. You get a timeline together with the quote after our call, before anything is agreed.",
+    q: "How is pricing done?",
+    a: "Prices above are starting points. You get a fixed quote after a call. 50% upfront, 50% before launch.",
   },
   {
-    q: "How is pricing done?",
-    a: "Projects are priced on scope, not by the hour. The quote is fixed once we agree on what is being built.",
+    q: "What do the monthly fees cover?",
+    a: "Running the AI assistant and automations, plus fixes and small changes. Hosting and WhatsApp charges are paid at cost. First month free with any package.",
+  },
+  {
+    q: "Will the AI say something wrong to my customers?",
+    a: "It only answers from information you approve. Anything unsure goes to you.",
   },
   {
     q: "Do you work with clients outside India?",
-    a: "Yes. I work remotely with clients in India, the UK and Australia, and overlap with your working hours for calls.",
-  },
-  {
-    q: "Can you work on an existing product?",
-    a: "Yes. Adding AI or automation to something you already run is a large part of what I do.",
+    a: "Yes: India, the UK and Australia, with a fixed quote in your currency.",
   },
 ];
 
@@ -75,8 +64,8 @@ export default function FreelancePage() {
     <main className="fl">
       {/* ---- Intro ------------------------------------------------ */}
       <header className="fl-hero">
-        {/* White cosmos against a summer sky. Above the fold, so it is
-            loaded eagerly rather than lazily. */}
+        {/* A cottage, a path and a river at sunset: the whole screen
+            behind the copy, dimmed. */}
         <Image
           src={heroArt}
           alt=""
@@ -84,56 +73,90 @@ export default function FreelancePage() {
           priority
           sizes="100vw"
           placeholder="blur"
-          className="fl-hero-field"
+          className="fl-hero-bg"
         />
-        <div className="fl-hero-dim" aria-hidden="true" />
 
-        <div className="fl-wrap">
+        <div className="fl-hero-copy">
           <Link href="/" className="fl-back">
             <span aria-hidden="true">◂</span> Portfolio
           </Link>
 
           <p className="fl-eyebrow">Freelance · Anika Jain</p>
-          <h1 className="fl-title">Work with me</h1>
+          <h1 className="fl-title">
+            Work <span className="fl-title-accent">with me</span>
+          </h1>
           <p className="fl-lede">
-            I build AI agents, automation workflows and full-stack web apps
-            for small businesses and startups, and take them from idea to
-            something people pay for.
+            Websites, AI assistants and automations that win you
+            customers and save you hours.
           </p>
 
           <div className="fl-actions">
             <a href="#book" className="fl-cta">
               Book a free call <span aria-hidden="true">▸</span>
             </a>
+            <a href="#packages" className="fl-cta" data-tone="ghost">
+              See packages <span aria-hidden="true">▾</span>
+            </a>
+            {WHATSAPP && (
+              <a
+                href={`https://wa.me/${WHATSAPP}`}
+                className="fl-cta"
+                data-tone="ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+            )}
             <a href={`mailto:${EMAIL}`} className="fl-cta" data-tone="ghost">
               Email me <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
+
       </header>
 
       {/* ---- Services --------------------------------------------- */}
       <section className="fl-section band-paper">
         <div className="fl-wrap">
           <h2 className="fl-h2">What I build</h2>
-          <ul className="fl-services">
-            {services.map((s) => (
-              <li key={s.name} className="glass-card fl-card">
-                <h3 className="fl-h3">{s.name}</h3>
-                <p className="fl-body">{s.body}</p>
-                <ul className="fl-tags">
-                  {s.tags.map((t) => (
-                    <li key={t}>{t}</li>
+          <p className="fl-intro">Pick one, or combine them.</p>
+          <ol className="fl-services">
+            {layers.map((l) => (
+              <li key={l.n} className="glass-card fl-card">
+                <span className="fl-step-n">{l.n}</span>
+                <h3 className="fl-h3">{l.name}</h3>
+                <p className="fl-body">{l.line}</p>
+                <ul className="fl-svcs">
+                  {l.services.map((s) => (
+                    /* One line each: what it is and what it costs. The
+                       full description is on hover, for whoever wants it. */
+                    <li key={s.name} title={s.body} className="fl-svc-head">
+                      <span className="fl-svc-name">{s.name}</span>
+                      <span className="fl-svc-price">{price(s.from, s.monthly)}</span>
+                    </li>
                   ))}
                 </ul>
               </li>
             ))}
-          </ul>
+          </ol>
+        </div>
+      </section>
+
+      {/* ---- Packages --------------------------------------------- */}
+      <section id="packages" className="fl-section band-sky">
+        <div className="fl-wrap">
+          <h2 className="fl-h2">Packages</h2>
+          <p className="fl-intro">Where are you starting from? Bundles save ~15%.</p>
+          <PackagePicker email={EMAIL} whatsapp={WHATSAPP} />
+          <p className="fl-note">
+            Starting prices in INR. Fixed quote after a free call.
+          </p>
         </div>
       </section>
 
       {/* ---- Client work ------------------------------------------ */}
-      <section className="fl-section band-sky">
+      <section className="fl-section band-leaf">
         <div className="fl-wrap">
           <h2 className="fl-h2">Client work</h2>
 
@@ -147,29 +170,15 @@ export default function FreelancePage() {
             </div>
 
             <p className="fl-body">
-              A numerology and tarot coach needed a professional web
-              presence and a way to sell paid classes without handling
-              every registration by hand.
+              A paid-class business for a numerology &amp; tarot coach, running
+              without manual work.
             </p>
-
-            <dl className="fl-points">
-              <div>
-                <dt>Website</dt>
-                <dd>Designed and built from scratch: services, credentials, testimonials, SEO and mobile-first design.</dd>
-              </div>
-              <div>
-                <dt>Funnel</dt>
-                <dd>Ad → landing page → Razorpay payment → instant WhatsApp group access and a confirmation email.</dd>
-              </div>
-              <div>
-                <dt>Automation</dt>
-                <dd>Every registration logged to Google Sheets and confirmed by email automatically, via n8n/Make, with no manual work for the client.</dd>
-              </div>
-              <div>
-                <dt>Ads</dt>
-                <dd>Meta Pixel with Purchase-event tracking, so campaigns optimise for actual sales.</dd>
-              </div>
-            </dl>
+            <ul className="fl-tags">
+              <li>Website from scratch</li>
+              <li>Ad → Razorpay → WhatsApp funnel</li>
+              <li>Auto emails &amp; Sheets logging</li>
+              <li>Meta Pixel sales tracking</li>
+            </ul>
 
             {video && (
               <div className="fl-video">
@@ -193,15 +202,14 @@ export default function FreelancePage() {
               <span className="fl-badge" data-tone="ongoing">Ongoing</span>
             </div>
             <p className="fl-body">
-              Optimising an AI agent inside the client&apos;s production web
-              application for reliability, accuracy and cost.
+              Making a live AI agent more reliable, accurate and cheaper to run.
             </p>
           </article>
         </div>
       </section>
 
       {/* ---- Process ---------------------------------------------- */}
-      <section className="fl-section band-leaf">
+      <section className="fl-section band-paper">
         <div className="fl-wrap">
           <h2 className="fl-h2">How I work</h2>
           <ol className="fl-steps">
@@ -217,7 +225,7 @@ export default function FreelancePage() {
       </section>
 
       {/* ---- FAQ -------------------------------------------------- */}
-      <section className="fl-section band-paper">
+      <section className="fl-section band-sky">
         <div className="fl-wrap">
           <h2 className="fl-h2">Questions</h2>
           <div className="fl-faq">

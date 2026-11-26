@@ -1,0 +1,240 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link "Portfolio" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=e7]: ◂
+          - text: Portfolio
+        - paragraph [ref=e8]: Freelance · Anika Jain
+        - heading "Work with me" [level=1] [ref=e9]:
+          - text: Work
+          - generic [ref=e10]: with me
+        - paragraph [ref=e11]: Websites, AI assistants and automations that win you customers and save you hours.
+        - generic [ref=e12]:
+          - link "Book a free call" [ref=e13] [cursor=pointer]:
+            - /url: "#book"
+            - text: Book a free call
+            - generic [aria-hidden] [ref=e14]: ▸
+          - link "See packages" [ref=e15] [cursor=pointer]:
+            - /url: "#packages"
+            - text: See packages
+            - generic [aria-hidden] [ref=e16]: ▾
+          - link "Email me" [ref=e17] [cursor=pointer]:
+            - /url: mailto:anidoesdev@gmail.com
+            - text: Email me
+            - generic [aria-hidden] [ref=e18]: ↗
+      - img "A painted village garden in bloom under a summer sky" [ref=e20]
+    - generic [ref=e22]:
+      - heading "What I build" [level=2] [ref=e23]
+      - paragraph [ref=e24]: Pick one, or combine them.
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - generic [ref=e27]: "01"
+          - heading "Get online" [level=3] [ref=e28]
+          - paragraph [ref=e29]: A site people find, trust and can act on from their phone.
+          - list [ref=e30]:
+            - listitem "1–5 pages, mobile-first, click-to-call, WhatsApp button, map, contact form, basic SEO." [ref=e31]:
+              - generic [ref=e32]: Starter website
+              - generic [ref=e33]: from ₹12,000
+            - 'listitem "Up to 10 pages: services, team, gallery, testimonials, FAQs, enquiry or booking form, SEO, analytics." [ref=e34]':
+              - generic [ref=e35]: Business website
+              - generic [ref=e36]: from ₹25,000
+            - 'listitem "Your outdated site rebuilt on the same domain: new design, faster, fixed on mobile, clear call to action." [ref=e37]':
+              - generic [ref=e38]: Website redesign
+              - generic [ref=e39]: from ₹20,000
+            - listitem "Dashboards, portals and SaaS products with auth, database, payments and deployment." [ref=e40]:
+              - generic [ref=e41]: Web app or SaaS
+              - generic [ref=e42]: Quote after a call
+            - listitem "Categories, services, photos, posts and a booking link, set up to show in local search." [ref=e43]:
+              - generic [ref=e44]: Google Business Profile
+              - generic [ref=e45]: from ₹4,000
+        - listitem [ref=e46]:
+          - generic [ref=e47]: "02"
+          - heading "Never miss a customer" [level=3] [ref=e48]
+          - paragraph [ref=e49]: Every enquiry answered and booked, even after hours.
+          - list [ref=e50]:
+            - listitem "A 24/7 assistant on your site, trained on your services, prices and FAQs, in English and Hindi. Books straight into your calendar." [ref=e51]:
+              - generic [ref=e52]: AI chat assistant
+              - generic [ref=e53]: from ₹15,000 + ₹2,000/mo
+            - 'listitem "The same assistant on your WhatsApp number: answers questions, books slots, hands over to your staff." [ref=e54]':
+              - generic [ref=e55]: WhatsApp AI agent
+              - generic [ref=e56]: from ₹20,000 + ₹3,000/mo
+            - listitem "Booking slots on your site, synced to Google Calendar, with double bookings blocked." [ref=e57]:
+              - generic [ref=e58]: Online booking
+              - generic [ref=e59]: from ₹8,000
+            - listitem "Agents, RAG and LLM features built into an existing app, and tuned for accuracy and cost." [ref=e60]:
+              - generic [ref=e61]: AI features in your product
+              - generic [ref=e62]: Quote after a call
+        - listitem [ref=e63]:
+          - generic [ref=e64]: "03"
+          - heading "Automate the busywork" [level=3] [ref=e65]
+          - paragraph [ref=e66]: The repeat work behind your business, running on its own.
+          - list [ref=e67]:
+            - listitem "Confirmation, 24-hour and 2-hour reminders with a reschedule link, so fewer people no-show." [ref=e68]:
+              - generic [ref=e69]: WhatsApp reminders
+              - generic [ref=e70]: from ₹8,000 + ₹1,000/mo
+            - listitem "A review request with a direct Google link after every visit; unhappy customers come to you privately." [ref=e71]:
+              - generic [ref=e72]: Review booster
+              - generic [ref=e73]: from ₹5,000 + ₹500/mo
+            - listitem "Automatic follow-ups for repeat visits, renewals and unfinished plans, so customers come back." [ref=e74]:
+              - generic [ref=e75]: Customer follow-ups
+              - generic [ref=e76]: from ₹6,000 + ₹1,000/mo
+            - listitem "Payments, emails, sheets, WhatsApp and CRM steps joined up with n8n, Make or code." [ref=e77]:
+              - generic [ref=e78]: Custom workflows
+              - generic [ref=e79]: Quote after a call
+            - listitem "Hosting, updates, backups, small edits and a monthly report of bookings and chats." [ref=e80]:
+              - generic [ref=e81]: Care plan
+              - generic [ref=e82]: from ₹1,500/mo
+    - generic [ref=e84]:
+      - heading "Packages" [level=2] [ref=e85]
+      - paragraph [ref=e86]: Where are you starting from? Bundles save ~15%.
+      - generic [ref=e87]:
+        - tablist "Where are you starting from?" [ref=e88]:
+          - tab "No website yet Just a Google listing or an Instagram page." [selected] [ref=e89] [cursor=pointer]:
+            - generic [ref=e90]: No website yet
+            - generic [ref=e91]: Just a Google listing or an Instagram page.
+          - tab "Website feels outdated Slow, hard to use on a phone, no way to book or buy." [ref=e92] [cursor=pointer]:
+            - generic [ref=e93]: Website feels outdated
+            - generic [ref=e94]: Slow, hard to use on a phone, no way to book or buy.
+          - tab "Good site, everything manual It looks fine, but enquiries and bookings still go through you." [ref=e95] [cursor=pointer]:
+            - generic [ref=e96]: Good site, everything manual
+            - generic [ref=e97]: It looks fine, but enquiries and bookings still go through you.
+          - tab "Set up, want more automation You already take bookings or orders online." [ref=e98] [cursor=pointer]:
+            - generic [ref=e99]: Set up, want more automation
+            - generic [ref=e100]: You already take bookings or orders online.
+        - tabpanel "No website yet Just a Google listing or an Instagram page." [ref=e101]:
+          - listitem [ref=e102]:
+            - paragraph [ref=e103]: Basic
+            - heading "Online presence" [level=3] [ref=e104]
+            - paragraph [ref=e105]: from ₹15,000
+            - list [ref=e106]:
+              - listitem [ref=e107]: + Starter website
+              - listitem [ref=e108]: + Google Business Profile
+            - link "Ask about this" [ref=e109] [cursor=pointer]:
+              - /url: mailto:anidoesdev@gmail.com?subject=Online%20presence%20package&body=Hi%20Anika%2C%20I'm%20interested%20in%20the%20%22Online%20presence%22%20package%20(no%20website%20yet).%20Can%20we%20talk%3F
+              - text: Ask about this
+              - generic [aria-hidden] [ref=e110]: ▸
+          - listitem [ref=e111]:
+            - paragraph [ref=e112]: ★ Recommended
+            - heading "Launch" [level=3] [ref=e113]
+            - paragraph [ref=e114]: from ₹35,000
+            - list [ref=e115]:
+              - listitem [ref=e116]: + Business website
+              - listitem [ref=e117]: + Online booking
+              - listitem [ref=e118]: + Google Business Profile
+            - link "Ask about this" [ref=e119] [cursor=pointer]:
+              - /url: mailto:anidoesdev@gmail.com?subject=Launch%20package&body=Hi%20Anika%2C%20I'm%20interested%20in%20the%20%22Launch%22%20package%20(no%20website%20yet).%20Can%20we%20talk%3F
+              - text: Ask about this
+              - generic [aria-hidden] [ref=e120]: ▸
+          - listitem [ref=e121]:
+            - paragraph [ref=e122]: Complete
+            - heading "Full system" [level=3] [ref=e123]
+            - paragraph [ref=e124]: from ₹60,000 + ₹3,000/mo
+            - list [ref=e125]:
+              - listitem [ref=e126]: + Business website
+              - listitem [ref=e127]: + AI chat assistant
+              - listitem [ref=e128]: + WhatsApp reminders
+              - listitem [ref=e129]: + Review booster
+            - link "Ask about this" [ref=e130] [cursor=pointer]:
+              - /url: mailto:anidoesdev@gmail.com?subject=Full%20system%20package&body=Hi%20Anika%2C%20I'm%20interested%20in%20the%20%22Full%20system%22%20package%20(no%20website%20yet).%20Can%20we%20talk%3F
+              - text: Ask about this
+              - generic [aria-hidden] [ref=e131]: ▸
+      - paragraph [ref=e132]: Starting prices in INR. Fixed quote after a free call.
+    - generic [ref=e134]:
+      - heading "Client work" [level=2] [ref=e135]
+      - article [ref=e136]:
+        - generic [ref=e137]:
+          - generic [ref=e138]:
+            - paragraph [ref=e139]: Mystical Numbers · India
+            - heading "Website, paid class funnel & automation" [level=3] [ref=e140]
+          - generic [ref=e141]: Live
+        - paragraph [ref=e142]: A paid-class business for a numerology & tarot coach, running without manual work.
+        - list [ref=e143]:
+          - listitem [ref=e144]: Website from scratch
+          - listitem [ref=e145]: Ad → Razorpay → WhatsApp funnel
+          - listitem [ref=e146]: Auto emails & Sheets logging
+          - listitem [ref=e147]: Meta Pixel sales tracking
+      - article [ref=e148]:
+        - generic [ref=e149]:
+          - generic [ref=e150]:
+            - paragraph [ref=e151]: Australian client · Confidential
+            - heading "AI agent optimisation" [level=3] [ref=e152]
+          - generic [ref=e153]: Ongoing
+        - paragraph [ref=e154]: Making a live AI agent more reliable, accurate and cheaper to run.
+    - generic [ref=e156]:
+      - heading "How I work" [level=2] [ref=e157]
+      - list [ref=e158]:
+        - listitem [ref=e159]:
+          - generic [ref=e160]: "01"
+          - heading "Free call" [level=3] [ref=e161]
+          - paragraph [ref=e162]: 15 minutes on what you need.
+          - text: ▸
+        - listitem [ref=e163]:
+          - generic [ref=e164]: "02"
+          - heading "Fixed quote" [level=3] [ref=e165]
+          - paragraph [ref=e166]: Scope, timeline and price in writing.
+          - text: ▸
+        - listitem [ref=e167]:
+          - generic [ref=e168]: "03"
+          - heading "Build" [level=3] [ref=e169]
+          - paragraph [ref=e170]: Working previews as it comes together.
+          - text: ▸
+        - listitem [ref=e171]:
+          - generic [ref=e172]: "04"
+          - heading "Launch" [level=3] [ref=e173]
+          - paragraph [ref=e174]: Live, handed over, supported.
+    - generic [ref=e176]:
+      - heading "Questions" [level=2] [ref=e177]
+      - generic [ref=e178]:
+        - group [ref=e179]:
+          - generic "How is pricing done? +" [ref=e180] [cursor=pointer]
+        - group [ref=e181]:
+          - generic "What do the monthly fees cover? +" [ref=e182] [cursor=pointer]
+        - group [ref=e183]:
+          - generic "Will the AI say something wrong to my customers? +" [ref=e184] [cursor=pointer]
+        - group [ref=e185]:
+          - generic "Do you work with clients outside India? +" [ref=e186] [cursor=pointer]
+    - generic [ref=e189]:
+      - generic [ref=e190]:
+        - paragraph [ref=e191]: Free · 15 minutes
+        - heading "Book a call" [level=2] [ref=e192]
+        - paragraph [ref=e193]: Tell me what you are building. If I am not the right fit, I will say so on the call.
+        - paragraph [ref=e194]:
+          - text: Calendar not loading?
+          - link "Open the booking page" [ref=e195] [cursor=pointer]:
+            - /url: https://cal.com/anidoesdev/15min
+          - text: or write to
+          - link "anidoesdev@gmail.com" [ref=e196] [cursor=pointer]:
+            - /url: mailto:anidoesdev@gmail.com
+          - text: .
+      - generic [ref=e199]:
+        - status "Loading" [ref=e203]
+        - iframe [ref=e214]:
+          - combobox "Timezone Select" [ref=f1e2]
+          - img [ref=f1e5] [cursor=pointer]
+          - time [ref=f1e9] [cursor=pointer]: 9:30am
+          - time [ref=f1e12] [cursor=pointer]: 9:45am
+          - time [ref=f1e15] [cursor=pointer]: 11:00am
+          - time [ref=f1e18] [cursor=pointer]: 11:15am
+          - time [ref=f1e21] [cursor=pointer]: 11:30am
+          - time [ref=f1e24] [cursor=pointer]: 11:45am
+          - time [ref=f1e27] [cursor=pointer]: 12:30pm
+          - time [ref=f1e30] [cursor=pointer]: 12:45pm
+          - time [ref=f1e33] [cursor=pointer]: 1:00pm
+          - time [ref=f1e36] [cursor=pointer]: 1:15pm
+          - time [ref=f1e39] [cursor=pointer]: 1:30pm
+          - time [ref=f1e42] [cursor=pointer]: 1:45pm
+          - time [ref=f1e45] [cursor=pointer]: 2:00pm
+          - time [ref=f1e48] [cursor=pointer]: 2:15pm
+          - time [ref=f1e51] [cursor=pointer]: 2:30pm
+          - time [ref=f1e54] [cursor=pointer]: 2:45pm
+          - time [ref=f1e57] [cursor=pointer]: 3:00pm
+          - time [ref=f1e60] [cursor=pointer]: 3:15pm
+          - time [ref=f1e63] [cursor=pointer]: 3:30pm
+          - time [ref=f1e66] [cursor=pointer]: 3:45pm
+          - time [ref=f1e69] [cursor=pointer]: 4:00pm
+          - time [ref=f1e72] [cursor=pointer]: 4:15pm
+          - time [ref=f1e75] [cursor=pointer]: 4:30pm
+          - time [ref=f1e78] [cursor=pointer]: 4:45pm
+  - alert [ref=e215]

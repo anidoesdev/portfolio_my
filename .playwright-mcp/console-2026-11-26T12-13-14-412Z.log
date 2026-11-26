@@ -1,0 +1,7 @@
+[    5923ms] [WARNING] The resource http://localhost:3100/_next/static/chunks/15pn5b6qz9b.z.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3100/freelance?v=16:1
+[   33150ms] [WARNING] The resource http://localhost:3100/_next/static/chunks/15pn5b6qz9b.z.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3100/freelance?v=16:1
+[  207907ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=PMOTjCIw7Isk-Aax:1
+[  207927ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=oCTEOEWVHIhmF1Kw:1
+[  207927ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=dWMHsl8bq8BbPhe5:1
+[  207927ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/?_rsc=rO3k-DwfC-xPepGp:1
+[  210939ms] [WARNING] The resource http://localhost:3100/_next/static/chunks/15pn5b6qz9b.z.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3100/freelance?v=16:1
