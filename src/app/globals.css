@@ -3353,8 +3353,8 @@ button.glass-badge:active {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 45% 40% at 50% 48%, rgba(10, 20, 24, 0.35), rgba(10, 20, 24, 0) 100%),
-    rgba(10, 20, 24, 0.45);
+    radial-gradient(ellipse 45% 40% at 50% 48%, rgba(10, 20, 24, 0.45), rgba(10, 20, 24, 0) 100%),
+    rgba(10, 20, 24, 0.6);
 }
 .fl-hero-copy {
   position: relative;
