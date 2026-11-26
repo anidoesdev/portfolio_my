@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { price, situations, tierLabels, type Tier } from "./freelanceCatalog";
+import { situations, tierLabels, type Tier } from "./freelanceCatalog";
+import Price from "./Price";
 
 /* "Where are you starting from?" — four situations as tabs, each
    showing three packages with the middle one marked Recommended. Every
@@ -65,7 +66,9 @@ export default function PackagePicker(props: Props) {
           <li key={t.name} className="glass-card fl-tier" data-featured={i === 1 || undefined}>
             <p className="fl-tier-kind">{tierLabels[i]}</p>
             <h3 className="fl-h3">{t.name}</h3>
-            <p className="fl-tier-price">{price(t.from, t.monthly)}</p>
+            <p className="fl-tier-price">
+              <Price from={t.from} monthly={t.monthly} fromUsd={t.fromUsd} monthlyUsd={t.monthlyUsd} />
+            </p>
             <ul className="fl-tier-list">
               {t.includes.map((item) => (
                 <li key={item}>{item}</li>

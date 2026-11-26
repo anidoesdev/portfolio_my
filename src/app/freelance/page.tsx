@@ -1,16 +1,34 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import CalEmbed from "@/components/CalEmbed";
+import Booking from "@/components/Booking";
 import PackagePicker from "@/components/PackagePicker";
-import { layers, price } from "@/components/freelanceCatalog";
+import CurrencyToggle from "@/components/CurrencyToggle";
+import { layers } from "@/components/freelanceCatalog";
+import Price, { CURRENCY_SCRIPT } from "@/components/Price";
 import footer from "@/images/freelance-footer.jpg";
 import heroArt from "@/images/freelance-hero.jpg";
 
+const FL_TITLE = "Freelance — Anika Jain";
+const FL_DESCRIPTION =
+  "Websites, AI assistants and automations for any business, with packages and starting prices. See client work and book a free 15-minute call.";
+
+/* Its own link preview: opengraph-image.jpg beside this file. */
 export const metadata: Metadata = {
-  title: "Freelance — Anika Jain",
-  description:
-    "Websites, AI assistants and automations for any business, with packages and starting prices. See client work and book a free 15-minute call.",
+  title: FL_TITLE,
+  description: FL_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Anika Jain",
+    title: FL_TITLE,
+    description: FL_DESCRIPTION,
+    url: "/freelance",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: FL_TITLE,
+    description: FL_DESCRIPTION,
+  },
 };
 
 const EMAIL = "anidoesdev@gmail.com";
@@ -62,6 +80,9 @@ export default function FreelancePage() {
 
   return (
     <main className="fl">
+      {/* Picks ₹ or $ before any price is painted. */}
+      <script dangerouslySetInnerHTML={{ __html: CURRENCY_SCRIPT }} />
+
       {/* ---- Intro ------------------------------------------------ */}
       <header className="fl-hero">
         {/* A cottage, a path and a river at sunset: the whole screen
@@ -119,8 +140,13 @@ export default function FreelancePage() {
       {/* ---- Services --------------------------------------------- */}
       <section className="fl-section band-paper">
         <div className="fl-wrap">
-          <h2 className="fl-h2">What I build</h2>
-          <p className="fl-intro">Pick one, or combine them.</p>
+          <div className="fl-head-row">
+            <div>
+              <h2 className="fl-h2">What I build</h2>
+              <p className="fl-intro">Pick one, or combine them.</p>
+            </div>
+            <CurrencyToggle />
+          </div>
           <ol className="fl-services">
             {layers.map((l) => (
               <li key={l.n} className="glass-card fl-card">
@@ -131,26 +157,60 @@ export default function FreelancePage() {
                   {l.services.map((s) => (
                     /* One line each: what it is and what it costs. The
                        full description is on hover, for whoever wants it. */
-                    <li key={s.name} title={s.body} className="fl-svc-head">
+                    <li
+                      key={s.name}
+                      title={s.body}
+                      className="fl-svc-head"
+                      data-intl-only={s.intlOnly || undefined}
+                    >
                       <span className="fl-svc-name">{s.name}</span>
-                      <span className="fl-svc-price">{price(s.from, s.monthly)}</span>
+                      <span className="fl-svc-price">
+                        <Price from={s.from} monthly={s.monthly} fromUsd={s.fromUsd} monthlyUsd={s.monthlyUsd} />
+                      </span>
                     </li>
                   ))}
                 </ul>
               </li>
             ))}
           </ol>
+
+          <p className="fl-note">
+            Hosting, domain and WhatsApp/SMS message fees billed at actual cost.
+          </p>
+
+          {/* Something to do once the list has been read. */}
+          <div className="fl-svc-cta">
+            <a href="#book" className="fl-ask" data-tone="solid">
+              Book a 15-min call <span aria-hidden="true">▸</span>
+            </a>
+            {WHATSAPP && (
+              <a
+                href={`https://wa.me/${WHATSAPP}`}
+                className="fl-ask"
+                data-india-only
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp me <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
         </div>
       </section>
 
       {/* ---- Packages --------------------------------------------- */}
       <section id="packages" className="fl-section band-sky">
         <div className="fl-wrap">
-          <h2 className="fl-h2">Packages</h2>
-          <p className="fl-intro">Where are you starting from? Bundles save ~15%.</p>
+          <div className="fl-head-row">
+            <div>
+              <h2 className="fl-h2">Packages</h2>
+              <p className="fl-intro">Where are you starting from? Bundles save ~15%.</p>
+            </div>
+            <CurrencyToggle />
+          </div>
           <PackagePicker email={EMAIL} whatsapp={WHATSAPP} />
           <p className="fl-note">
-            Starting prices in INR. Fixed quote after a free call.
+            Starting prices. Fixed quote after a free call.
           </p>
         </div>
       </section>
@@ -246,9 +306,9 @@ export default function FreelancePage() {
         <div className="fl-book-dim" aria-hidden="true" />
 
         <div className="fl-wrap fl-book-grid">
-          {/* 50rem is the narrowest the calendar keeps its compact
-              three-column layout; below ~800px Cal switches to a
-              stacked phone layout several times taller. */}
+          {/* 50rem is the narrowest the Cal.com calendar keeps its
+              compact three-column layout; below 800px the page shows
+              its own day-and-time picker instead (SlotPicker). */}
           <div className="fl-book-copy">
             <p className="fl-eyebrow">Free · 15 minutes</p>
             <h2 className="fl-title">Book a call</h2>
@@ -267,7 +327,7 @@ export default function FreelancePage() {
           </div>
 
           <div className="fl-cal-frame">
-            <CalEmbed />
+            <Booking />
           </div>
         </div>
       </section>

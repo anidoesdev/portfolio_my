@@ -30,9 +30,30 @@ const vt323 = VT323({
   subsets: ["latin"],
 });
 
+const TITLE = "Anika Jain — Full-stack AI Engineer";
+const DESCRIPTION =
+  "Anika Jain, full-stack AI engineer building AI agents, evals, RAG systems and full-stack products. Open to freelance projects and full-time roles.";
+
+/* The link preview (WhatsApp, LinkedIn, X, Slack…). The picture itself
+   is app/opengraph-image.jpg, and app/freelance/ has its own; Next adds
+   the og:image tags. metadataBase makes those image URLs absolute,
+   which every preview crawler requires. */
 export const metadata: Metadata = {
-  title: "Anika Jain — Full-stack AI Engineer",
-  description: "Anika Jain, full-stack AI engineer building AI agents, evals, RAG systems and full-stack products. Open to freelance projects and full-time roles.",
+  metadataBase: new URL("https://anidoes.dev"),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Anika Jain",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
@@ -41,8 +62,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    /* suppressHydrationWarning: the freelance page sets data-cur on
+       <html> before React loads, to pick ₹ or $ without a flash. */
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${amarante.variable} ${plexMono.variable} ${vt323.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
