@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ClickSound from "@/components/ClickSound";
 import { Inter, Amarante, IBM_Plex_Mono, VT323 } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -39,9 +40,12 @@ const DESCRIPTION =
    the og:image tags. metadataBase makes those image URLs absolute,
    which every preview crawler requires. */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://anidoes.dev"),
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
+  /* One address per page, so ?ref= links and other variants count as
+     the same page. /freelance sets its own. */
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Anika Jain",

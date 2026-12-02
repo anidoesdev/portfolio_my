@@ -9,10 +9,11 @@ import OpenOnHash from "@/components/OpenOnHash";
 import OwnSystems from "@/components/OwnSystems";
 import PackagePicker from "@/components/PackagePicker";
 import Price, { CURRENCY_SCRIPT } from "@/components/Price";
-import { situations } from "@/components/freelanceCatalog";
+import { layers, situations } from "@/components/freelanceCatalog";
 import ServiceGoals from "@/components/ServiceGoals";
 import Showcase from "@/components/Showcase";
-import { cases } from "@/components/freelanceWork";
+import { cases, offers } from "@/components/freelanceWork";
+import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 import footer from "@/images/freelance-footer.jpg";
 import heroArt from "@/images/freelance-hero.jpg";
 import "./freelance.css";
@@ -31,6 +32,7 @@ const FL_DESCRIPTION =
 export const metadata: Metadata = {
   title: FL_TITLE,
   description: FL_DESCRIPTION,
+  alternates: { canonical: "/freelance" },
   openGraph: {
     type: "website",
     siteName: "Anika Jain",
@@ -92,11 +94,48 @@ const faqs = [
   },
 ];
 
+/* What this page sells, for search engines: the service, who runs it
+   (the Person on the home page, by @id) and the FAQ below. Built from
+   the same data the page renders, so the two cannot drift apart. */
+const PAGE_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/freelance#service`,
+      name: `${SITE_NAME}: AI agents & SaaS`,
+      url: `${SITE_URL}/freelance`,
+      description: FL_DESCRIPTION,
+      email: EMAIL,
+      founder: { "@id": `${SITE_URL}/#person` },
+      areaServed: "Worldwide",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: [
+          ...offers.filter((o) => o.includes.length > 0).map((o) => o.name.join(" ")),
+          ...layers.flatMap((l) => l.services.map((sv) => sv.name)),
+        ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/freelance#faq`,
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
+
 export default function FreelancePage() {
   return (
     <main className="fl">
       {/* Picks ₹ or $ before any price is painted. */}
       <script dangerouslySetInnerHTML={{ __html: CURRENCY_SCRIPT }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(PAGE_LD)} />
 
       {/* ---- Intro ------------------------------------------------ */}
       <header className="fl-hero">
