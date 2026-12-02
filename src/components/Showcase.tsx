@@ -88,16 +88,6 @@ export default function Showcase() {
                   <a href="#book" className="fl-pill">
                     {o.cta} <span aria-hidden="true">→</span>
                   </a>
-                  {o.proof && (
-                    <a
-                      href={`#case-${o.proof.id}`}
-                      className="fl-round"
-                      aria-label={`See related work: ${o.proof.label}`}
-                      title={`See related work: ${o.proof.label}`}
-                    >
-                      <span aria-hidden="true">↓</span>
-                    </a>
-                  )}
                 </div>
               </div>
             </li>

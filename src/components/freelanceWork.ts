@@ -14,7 +14,6 @@ export type Offer = {
   includes: string[];
   cta: string;
   /** The case in Proven work that fits it best (by scene name). */
-  proof?: { id: SceneName; label: string };
 };
 
 export const offers: Offer[] = [
@@ -28,7 +27,6 @@ export const offers: Offer[] = [
       "Tested before it meets a customer",
     ],
     cta: "Build my agent",
-    proof: { id: "funnel", label: "Mystical Numbers" },
   },
   {
     art: "saas",
@@ -40,7 +38,6 @@ export const offers: Offer[] = [
       "AI features built in from the start",
     ],
     cta: "Build my SaaS",
-    proof: { id: "compare", label: "TripHexa" },
   },
   {
     art: "fix",
@@ -52,7 +49,6 @@ export const offers: Offer[] = [
       "Lower model costs, evals you keep",
     ],
     cta: "Fix my agent",
-    proof: { id: "redacted", label: "AI agent optimisation" },
   },
   {
     art: "call",

@@ -41,31 +41,30 @@
   text-align: center;
 }
 .fl-prod-name {
-  font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 3.7vw, 4.4rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: #14241a;
 }
 .fl-prod-line {
   margin-top: 0.9rem;
-  font-family: var(--font-sans);
-  font-size: clamp(1.1rem, 1.25vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
   color: #566152;
 }
 .fl-prod-list {
   display: grid;
   gap: 0.3rem;
   margin-top: 0.9rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   width: fit-content;
   margin-inline: auto;
-  font-size: clamp(0.95rem, 1.08vw, 1.3rem);
-  line-height: 1.45;
+  font-size: clamp(0.85rem, 0.95vw, 1.1rem);
+  line-height: 1.6;
   text-align: left;
   color: #414d40;
 }
@@ -96,9 +95,10 @@
   padding: 0.6rem 1.6rem;
   border-radius: 999px;
   background: radial-gradient(ellipse 70% 90% at 50% 115%, #55705a, #14241a 75%);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: var(--font-crt);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -107,24 +107,7 @@
   transform: translateY(-2px);
   box-shadow: 0 12px 22px -12px rgba(20, 36, 26, 0.8);
 }
-.fl-round {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 3.1rem;
-  height: 3.1rem;
-  border-radius: 50%;
-  background: #7b8577;
-  font-family: var(--font-sans);
-  font-size: 1.2rem;
-  color: #fff;
-  transition: background 0.2s ease;
-}
-.fl-round:hover {
-  background: #14241a;
-}
-.fl-pill:focus-visible,
-.fl-round:focus-visible {
+.fl-pill:focus-visible {
   outline: 3px solid var(--terracotta);
   outline-offset: 3px;
 }
@@ -279,11 +262,11 @@
   text-align: left;
 }
 .fl-reel-name {
-  font-family: var(--font-sans);
-  font-size: 1.9rem;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: rgba(39, 74, 48, 0.55);
 }
 .fl-reel-list li[data-on] .fl-reel-name,
@@ -294,8 +277,8 @@
   padding-bottom: 1.3rem;
 }
 .fl-reel-more .fl-tier-list li {
-  font-family: var(--font-sans);
-  font-size: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
 }
 .fl-reel-more .fl-tier-list {
   margin: 0;
@@ -311,9 +294,9 @@
 }
 
 .fl-reel-line {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
   color: var(--muted-fg);
 }
 .fl-reel-links {
@@ -324,9 +307,10 @@
 }
 .fl-reel-links a {
   padding-block: 0.3rem;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-crt);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--meadow-deep);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -375,18 +359,18 @@
   background: linear-gradient(180deg, var(--c), var(--next));
 }
 .fl-way-name {
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--c);
 }
 .fl-way .fl-body {
   margin-top: 0.3rem;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 @media (min-width: 800px) {
   .fl-way {
@@ -455,11 +439,11 @@
   border-bottom: 1px solid var(--border);
 }
 .fl-goal-n {
-  font-family: var(--font-sans);
-  font-size: clamp(1.6rem, 5vw, 1.95rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: rgba(39, 74, 48, 0.55);
   transition: color 0.2s ease;
 }
@@ -468,9 +452,9 @@
   color: var(--meadow-deep);
 }
 .fl-goal-l {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
   color: var(--muted-fg);
 }
 .fl-goal-items > li {
@@ -523,18 +507,19 @@ html:not([data-cur="usd"]) .fl-goal-items > li[data-intl-only] {
   font-size: 1.05rem;
 }
 .fl-goal-name {
-  font-family: var(--font-sans);
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--forest);
 }
 .fl-goal-b {
   margin-top: 0.2rem;
   max-width: 34rem;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
   color: var(--muted-fg);
 }
 .fl-reel button:focus-visible,
@@ -546,13 +531,13 @@ html:not([data-cur="usd"]) .fl-goal-items > li[data-intl-only] {
 
 #services .fl-note {
   max-width: none;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   text-align: center;
 }
 #services .fl-more summary {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
 }
 
 /* ---- Questions as a conversation --------------------------------- */
@@ -560,7 +545,7 @@ html:not([data-cur="usd"]) .fl-goal-items > li[data-intl-only] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
 }
 .fl-chat-qs {
   display: flex;
@@ -571,7 +556,7 @@ html:not([data-cur="usd"]) .fl-goal-items > li[data-intl-only] {
   padding: 0.6rem 1rem;
   border: 1px solid rgba(39, 74, 48, 0.45);
   border-radius: 1.2rem 1.2rem 0.3rem 1.2rem;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   text-align: left;
   color: var(--forest);
@@ -618,7 +603,7 @@ html:not([data-cur="usd"]) .fl-goal-items > li[data-intl-only] {
   width: fit-content;
   max-width: 85%;
   padding: 0.7rem 1rem;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 .fl-msg[data-from="you"] {
@@ -665,5 +650,159 @@ html:not([data-cur="usd"]) .fl-goal-items > li[data-intl-only] {
   .fl-chat-qs {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ---- Packages: the fold drawn as an offer card ---------------------
+   One dark panel on the light band: the only dark object in the
+   section is what catches the eye, so nothing else on it competes.
+   One lit word (the saving), one price, one button. Overrides of
+   .fl-more use #packages so they win regardless of stylesheet order. */
+.fl-intro .fl-deal-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--terracotta-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fl-intro .fl-deal-link:hover {
+  color: var(--forest);
+}
+
+#packages {
+  margin-top: 2.6rem;
+  border: 0;
+  scroll-margin-top: 1.5rem;
+}
+#packages summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+  padding: 1.8rem 1.6rem;
+  border-radius: 14px;
+  background: var(--fl-dark);
+  color: var(--cloud);
+  box-shadow: 0 24px 40px -28px rgba(13, 26, 17, 0.9);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+}
+#packages summary::after {
+  content: none;
+}
+#packages summary:hover {
+  color: var(--cloud);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 46px -26px rgba(13, 26, 17, 0.95);
+}
+#packages summary:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 4px;
+}
+#packages[open] summary {
+  border-radius: 14px 14px 0 0;
+  transform: none;
+}
+
+.fl-deal-copy {
+  display: grid;
+  gap: 0.5rem;
+}
+.fl-deal-eyebrow {
+  font-family: var(--font-crt);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 246, 0.6);
+}
+.fl-deal-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--cloud);
+}
+/* Price parts are block by default (stacked in the tier cards); here
+   the price ends a sentence, so it stays on the line. */
+.fl-deal-from .price-main {
+  display: inline;
+  color: var(--fl-lit);
+}
+.fl-deal-title em {
+  font-style: normal;
+  color: var(--fl-lit);
+}
+.fl-deal-from {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(255, 253, 246, 0.72);
+}
+
+.fl-deal-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.4rem 0.7rem;
+  border-radius: 999px;
+  background: var(--fl-lit);
+  font-family: var(--font-crt);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fl-dark);
+  transition: box-shadow 0.25s ease;
+}
+.fl-deal-arrow {
+  display: inline-block;
+  margin-left: 0.4rem;
+  transition: transform 0.25s ease;
+}
+#packages summary:hover .fl-deal-btn {
+  box-shadow: 0 0 24px rgba(185, 226, 106, 0.45);
+}
+#packages summary:hover .fl-deal-arrow {
+  transform: translateX(5px);
+}
+.fl-deal-btn-hide,
+#packages[open] .fl-deal-btn-show {
+  display: none;
+}
+#packages[open] .fl-deal-btn-hide {
+  display: inline;
+}
+#packages[open] .fl-deal-btn {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(185, 226, 106, 0.6);
+  color: var(--fl-lit);
+}
+
+#packages .fl-more-body {
+  padding: 1.2rem 1.6rem 1.6rem;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--cloud);
+}
+
+@media (min-width: 760px) {
+  #packages summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    padding: 2rem 2.4rem;
+  }
+  #packages .fl-more-body {
+    padding-inline: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #packages summary,
+  .fl-deal-arrow {
+    transition: none;
   }
 }

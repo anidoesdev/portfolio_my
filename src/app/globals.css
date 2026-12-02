@@ -3567,20 +3567,21 @@ button.glass-badge:active {
 }
 .fl-h2 {
   margin-bottom: 2.6rem;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-family: var(--font-crt);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 8vw, 4.4rem);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: 0.06em;
   text-align: center;
   text-transform: uppercase;
   color: #14241a;
 }
 .fl-h3 {
   font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--forest);
 }
 .fl-body {
@@ -3595,10 +3596,10 @@ button.glass-badge:active {
 .fl-intro {
   max-width: 40rem;
   margin: -1.7rem auto 2.8rem;
-  font-family: var(--font-sans);
-  font-size: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.65;
   text-align: center;
   color: #566152;
 }
@@ -3929,7 +3930,7 @@ button.glass-badge:active {
   margin-bottom: 0;
 }
 .fl-trip .fl-h3 {
-  font-size: 1.1rem;
+  font-size: 1.45rem;
 }
 .fl-scene {
   align-self: center;

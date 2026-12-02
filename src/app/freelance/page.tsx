@@ -5,15 +5,23 @@ import Booking from "@/components/Booking";
 import CaseScene from "@/components/CaseScene";
 import CurrencyToggle from "@/components/CurrencyToggle";
 import FaqChat from "@/components/FaqChat";
+import OpenOnHash from "@/components/OpenOnHash";
 import OwnSystems from "@/components/OwnSystems";
 import PackagePicker from "@/components/PackagePicker";
-import { CURRENCY_SCRIPT } from "@/components/Price";
+import Price, { CURRENCY_SCRIPT } from "@/components/Price";
+import { situations } from "@/components/freelanceCatalog";
 import ServiceGoals from "@/components/ServiceGoals";
 import Showcase from "@/components/Showcase";
 import { cases } from "@/components/freelanceWork";
 import footer from "@/images/freelance-footer.jpg";
 import heroArt from "@/images/freelance-hero.jpg";
 import "./freelance.css";
+
+/* The cheapest package, for the "from" on the folded card. Read from
+   the catalogue so it can never quote a price the packages don't. */
+const tierList = situations.flatMap((s) => s.tiers);
+const DEAL_FROM = Math.min(...tierList.flatMap((t) => (t.from == null ? [] : [t.from])));
+const DEAL_FROM_USD = Math.min(...tierList.flatMap((t) => (t.fromUsd == null ? [] : [t.fromUsd])));
 
 const FL_TITLE = "AI Agents & SaaS for Founders | Anika Jain";
 const FL_DESCRIPTION =
@@ -232,7 +240,10 @@ export default function FreelancePage() {
             <div>
               <h2 className="fl-h2">Additional services</h2>
               <p className="fl-intro">
-                Websites and smaller systems for local and service businesses.
+                Websites and smaller systems for local and service businesses.{" "}
+                <a href="#packages" className="fl-deal-link">
+                  Need a few? See bundle packages <span aria-hidden="true">↓</span>
+                </a>
               </p>
             </div>
             <CurrencyToggle />
@@ -244,13 +255,31 @@ export default function FreelancePage() {
           </p>
 
           {/* Packages stay folded: they are for a smaller buyer than the
-              one this page leads with. */}
-          <details id="packages" className="fl-more">
-            <summary>Packages: bundle and save about 15%</summary>
+              one this page leads with. The fold is drawn as an offer card,
+              not a footnote bar, so it is not missed. */}
+          <details id="packages" className="fl-more fl-deal">
+            <summary>
+              <span className="fl-deal-copy">
+                <span className="fl-deal-eyebrow">Bundle packages</span>
+                <span className="fl-deal-title">
+                  Combine services, save <em>~15%</em>
+                </span>
+                <span className="fl-deal-from">
+                  Three packages for every stage, <Price from={DEAL_FROM} fromUsd={DEAL_FROM_USD} />
+                </span>
+              </span>
+              <span className="fl-deal-btn" aria-hidden="true">
+                <span className="fl-deal-btn-show">
+                  View packages <span className="fl-deal-arrow">→</span>
+                </span>
+                <span className="fl-deal-btn-hide">Hide packages −</span>
+              </span>
+            </summary>
             <div className="fl-more-body">
               <PackagePicker email={EMAIL} whatsapp={WHATSAPP} />
             </div>
           </details>
+          <OpenOnHash id="packages" />
 
           {WHATSAPP && (
             <div className="fl-svc-cta">
