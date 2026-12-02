@@ -25,7 +25,6 @@ function askHref(tier: Tier, situation: string, { email, whatsapp }: Props) {
 export default function PackagePicker(props: Props) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const current = situations[active];
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>) {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -49,7 +48,7 @@ export default function PackagePicker(props: Props) {
             role="tab"
             id={`pick-${s.id}`}
             aria-selected={i === active}
-            aria-controls="pick-panel"
+            aria-controls={`pick-panel-${s.id}`}
             tabIndex={i === active ? 0 : -1}
             className="fl-pick"
             onClick={() => setActive(i)}
@@ -61,8 +60,18 @@ export default function PackagePicker(props: Props) {
         ))}
       </div>
 
-      <ul id="pick-panel" role="tabpanel" aria-labelledby={`pick-${current.id}`} className="fl-tiers">
-        {current.tiers.map((t, i) => (
+      {/* Every situation's packages are in the HTML, the unselected ones
+          hidden, so search engines see all twelve, not just the first. */}
+      {situations.map((sit, si) => (
+      <ul
+        key={sit.id}
+        id={`pick-panel-${sit.id}`}
+        role="tabpanel"
+        aria-labelledby={`pick-${sit.id}`}
+        className="fl-tiers"
+        hidden={si !== active}
+      >
+        {sit.tiers.map((t, i) => (
           <li key={t.name} className="glass-card fl-tier" data-featured={i === 1 || undefined}>
             <p className="fl-tier-kind">{tierLabels[i]}</p>
             <h3 className="fl-h3">{t.name}</h3>
@@ -75,7 +84,7 @@ export default function PackagePicker(props: Props) {
               ))}
             </ul>
             <a
-              href={askHref(t, current.label.toLowerCase(), props)}
+              href={askHref(t, sit.label.toLowerCase(), props)}
               className="fl-ask"
               target={props.whatsapp ? "_blank" : undefined}
               rel={props.whatsapp ? "noopener noreferrer" : undefined}
@@ -85,6 +94,7 @@ export default function PackagePicker(props: Props) {
           </li>
         ))}
       </ul>
+      ))}
     </div>
   );
 }

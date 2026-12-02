@@ -255,7 +255,12 @@
 .fl-reel-list > li:last-child {
   border-bottom: 1px solid var(--border);
 }
-.fl-reel-list > li > button {
+/* The heading only carries meaning; the button inside is styled. */
+.fl-reel-h {
+  margin: 0;
+  font: inherit;
+}
+.fl-reel-list > li > .fl-reel-h > button {
   display: grid;
   width: 100%;
   padding: 0.9rem 0;

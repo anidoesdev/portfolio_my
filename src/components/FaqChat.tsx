@@ -70,6 +70,21 @@ export default function FaqChat({ faqs }: { faqs: Faq[] }) {
               </div>
             );
           })}
+          {/* Questions not asked yet, already in the HTML but hidden.
+              Search engines index the answers without having to click,
+              and asking one moves it up into the thread above. */}
+          {faqs.map((f, i) =>
+            asked.includes(i) ? null : (
+              <div key={i} className="fl-chat-pair" hidden>
+                <p className="fl-msg" data-from="you">
+                  {f.q}
+                </p>
+                <p className="fl-msg" data-from="me">
+                  {f.a}
+                </p>
+              </div>
+            ),
+          )}
         </div>
         <p className="fl-chat-foot">
           Something else? <a href="#book">Ask me on a strategy call</a>

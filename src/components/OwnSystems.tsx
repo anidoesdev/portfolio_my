@@ -52,17 +52,21 @@ export default function OwnSystems() {
       <ul className="fl-reel-list">
         {builds.map((x, i) => (
           <li key={x.name} data-on={i === active || undefined}>
-            <button
-              type="button"
-              aria-pressed={i === active}
-              onClick={() => {
-                setActive(i);
-                setPlaying(false);
-              }}
-            >
-              <span className="fl-reel-name">{x.name}</span>
-              <span className="fl-reel-line">{x.line}</span>
-            </button>
+            {/* A real heading per system, like every other section; the
+                button inside keeps it the control it was. */}
+            <h3 className="fl-reel-h">
+              <button
+                type="button"
+                aria-pressed={i === active}
+                onClick={() => {
+                  setActive(i);
+                  setPlaying(false);
+                }}
+              >
+                <span className="fl-reel-name">{x.name}</span>
+                <span className="fl-reel-line">{x.line}</span>
+              </button>
+            </h3>
             {i === active && (
               <div className="fl-reel-more">
                 <ul className="fl-tier-list">
