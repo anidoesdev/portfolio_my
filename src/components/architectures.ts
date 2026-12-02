@@ -21,7 +21,7 @@ export const ARCHITECTURES: Record<string, Diagram> = {
     w: 560,
     h: 168,
     alt:
-      "A query and an ingested corpus feed two retrievers in parallel — dense vector " +
+      "A query and an ingested corpus feed two retrievers in parallel: dense vector " +
       "search and keyword search. Their results are combined by reciprocal rank fusion, " +
       "reranked by a cross-encoder, and synthesised into a grounded, cited answer.",
     boxes: [
@@ -47,7 +47,7 @@ export const ARCHITECTURES: Record<string, Diagram> = {
     w: 560,
     h: 194,
     alt:
-      "Three sensor streams — vibration, audio and machine logs — each go to their own " +
+      "Three sensor streams (vibration, audio and machine logs) each go to their own " +
       "model: a variational autoencoder, a CNN over mel-spectrograms, and a text " +
       "classifier. A late-fusion ensemble combines them and SHAP explains the result. " +
       "Kafka, Triton, TimescaleDB and Evidently carry ingestion, serving, storage and " +
@@ -193,7 +193,7 @@ export const ARCHITECTURES: Record<string, Diagram> = {
     h: 194,
     alt:
       "Along the top, a document is turned into atomic facts by extraction, screened by " +
-      "deterministic checks, and resolved against what is already stored — each new fact " +
+      "deterministic checks, and resolved against what is already stored: each new fact " +
       "either updates, extends, duplicates or joins the memories, and nothing it " +
       "supersedes is deleted. Along the bottom, a query and those memories both feed " +
       "recall, which runs lexical and vector search, fuses the two, packs the result to " +

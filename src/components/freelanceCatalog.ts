@@ -1,5 +1,6 @@
-/* The freelance service catalog: what is sold, in what bundles, and
-   from what price. Every price is a starting point, kept twice: INR for
+/* The additional services on /freelance: what is sold, in what bundles,
+   and from what price. (The lead AI and SaaS offers, quoted after a
+   call, are in freelanceWork.ts.) Every price is a starting point, kept twice: INR for
    visitors in India, USD for everyone else (the USD figures follow the
    international catalog). The final quote comes after the call. Edit
    numbers here and both the service list and the package picker follow. */
@@ -20,7 +21,6 @@ export type Service = {
 };
 
 export type Layer = {
-  n: string;
   name: string;
   line: string;
   services: Service[];
@@ -28,7 +28,6 @@ export type Layer = {
 
 export const layers: Layer[] = [
   {
-    n: "01",
     name: "Get online",
     line: "A site people find, trust and can act on from their phone.",
     services: [
@@ -54,11 +53,6 @@ export const layers: Layer[] = [
         fromUsd: 1499,
       },
       {
-        name: "Web app or SaaS",
-        body: "Dashboards, portals and SaaS products with auth, database, payments and deployment.",
-        from: null,
-      },
-      {
         name: "Google Business Profile",
         body: "Categories, services, photos, posts and a booking link, set up to show in local search.",
         from: 4000,
@@ -68,7 +62,6 @@ export const layers: Layer[] = [
     ],
   },
   {
-    n: "02",
     name: "Never miss a customer",
     line: "Every enquiry answered and booked, even after hours.",
     services: [
@@ -106,17 +99,11 @@ export const layers: Layer[] = [
         days: "3 days",
         intlOnly: true,
       },
-      {
-        name: "AI features in your product",
-        body: "Agents, RAG and LLM features built into an existing app, and tuned for accuracy and cost.",
-        from: null,
-      },
     ],
   },
   {
-    n: "03",
-    name: "Automate the busywork",
-    line: "The repeat work behind your business, running on its own.",
+    name: "Bring customers back",
+    line: "Reminders, reviews and follow-ups that go out without you.",
     services: [
       {
         name: "WhatsApp reminders",
@@ -144,11 +131,6 @@ export const layers: Layer[] = [
         days: "3–5 days",
         fromUsd: 499,
         monthlyUsd: 79,
-      },
-      {
-        name: "Custom workflows",
-        body: "Payments, emails, sheets, WhatsApp and CRM steps joined up with n8n, Make or code.",
-        from: null,
       },
       {
         name: "Care plan",
@@ -240,7 +222,7 @@ export const situations: Situation[] = [
         monthlyUsd: 199,
       },
       {
-        name: "Automated business",
+        name: "Never miss a lead",
         includes: [
           "AI chat assistant",
           "WhatsApp AI agent",
@@ -257,7 +239,7 @@ export const situations: Situation[] = [
   },
   {
     id: "automate",
-    label: "Set up, want more automation",
+    label: "Set up, want repeat customers",
     hint: "You already take bookings or orders online.",
     tiers: [
       {
@@ -278,7 +260,7 @@ export const situations: Situation[] = [
       },
       {
         name: "Custom build",
-        includes: ["Audit of your current tools", "Automations built to fit"],
+        includes: ["Audit of your current tools", "A system built to fit"],
         from: null,
       },
     ],

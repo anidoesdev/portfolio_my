@@ -30,7 +30,7 @@ const vt323 = VT323({
   subsets: ["latin"],
 });
 
-const TITLE = "Anika Jain — Full-stack AI Engineer";
+const TITLE = "Anika Jain | Full-stack AI Engineer";
 const DESCRIPTION =
   "Anika Jain, full-stack AI engineer building AI agents, evals, RAG systems and full-stack products. Open to freelance projects and full-time roles.";
 

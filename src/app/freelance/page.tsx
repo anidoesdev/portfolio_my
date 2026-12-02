@@ -2,16 +2,22 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Booking from "@/components/Booking";
-import PackagePicker from "@/components/PackagePicker";
+import CaseScene from "@/components/CaseScene";
 import CurrencyToggle from "@/components/CurrencyToggle";
-import { layers } from "@/components/freelanceCatalog";
-import Price, { CURRENCY_SCRIPT } from "@/components/Price";
+import FaqChat from "@/components/FaqChat";
+import OwnSystems from "@/components/OwnSystems";
+import PackagePicker from "@/components/PackagePicker";
+import { CURRENCY_SCRIPT } from "@/components/Price";
+import ServiceGoals from "@/components/ServiceGoals";
+import Showcase from "@/components/Showcase";
+import { cases } from "@/components/freelanceWork";
 import footer from "@/images/freelance-footer.jpg";
 import heroArt from "@/images/freelance-hero.jpg";
+import "./freelance.css";
 
-const FL_TITLE = "Freelance — Anika Jain";
+const FL_TITLE = "AI Agents & SaaS for Founders | Anika Jain";
 const FL_DESCRIPTION =
-  "Websites, AI assistants and automations for any business, with packages and starting prices. See client work and book a free 15-minute call.";
+  "Revenue-driving AI systems: AI agents and SaaS products, built, launched and optimised. See proven work and book a free 15-minute strategy call.";
 
 /* Its own link preview: opengraph-image.jpg beside this file. */
 export const metadata: Metadata = {
@@ -39,35 +45,38 @@ const CAL_URL = "https://cal.com/anidoesdev/15min";
    an email instead and the WhatsApp button is not shown. */
 const WHATSAPP = "";
 
-/* Paste a YouTube link (unlisted is fine) to show the walkthrough on
-   the Mystical Numbers case study. Left empty, the video block is not
-   rendered at all — no empty frame on the live page. */
-const MYSTICAL_VIDEO = "";
-
 function youtubeEmbed(url: string): string | null {
   const m = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(url);
   return m ? `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
 }
 
 const steps = [
-  { n: "01", name: "Free call", body: "15 minutes on what you need." },
-  { n: "02", name: "Fixed quote", body: "Scope, timeline and price in writing." },
-  { n: "03", name: "Build", body: "Working previews as it comes together." },
-  { n: "04", name: "Launch", body: "Live, handed over, supported." },
+  { n: "1", name: "Strategy call", body: "15 minutes, free. Where AI pays off, and where it doesn't." },
+  { n: "2", name: "Fixed quote", body: "Scope, timeline, price and how we measure success." },
+  { n: "3", name: "Build", body: "Working previews, tested as they come together." },
+  { n: "4", name: "Launch", body: "Live, handed over, supported." },
 ];
 
 const faqs = [
   {
-    q: "How is pricing done?",
-    a: "Prices above are starting points. You get a fixed quote after a call. 50% upfront, 50% before launch.",
+    q: "What happens on the strategy call?",
+    a: "You show me the workflow or product. I tell you what I would build first, what I would leave alone, and whether I am the right fit.",
   },
   {
-    q: "What do the monthly fees cover?",
-    a: "Running the AI assistant and automations, plus fixes and small changes. Hosting and WhatsApp charges are paid at cost. First month free with any package.",
+    q: "How is pricing done?",
+    a: "AI agents and SaaS work get a fixed quote after the call. Additional services have starting prices on this page. 50% upfront, 50% before launch.",
   },
   {
     q: "Will the AI say something wrong to my customers?",
-    a: "It only answers from information you approve. Anything unsure goes to you.",
+    a: "It only answers from information you approve, and is tested before launch. Anything unsure goes to you.",
+  },
+  {
+    q: "Can you work on a product that already exists?",
+    a: "Yes. I can add an agent to your codebase or improve one that is already live.",
+  },
+  {
+    q: "What do the monthly fees on additional services cover?",
+    a: "Running the assistant and follow-ups, plus fixes and small changes. Hosting and WhatsApp charges are paid at cost. First month free with any package.",
   },
   {
     q: "Do you work with clients outside India?",
@@ -76,8 +85,6 @@ const faqs = [
 ];
 
 export default function FreelancePage() {
-  const video = MYSTICAL_VIDEO ? youtubeEmbed(MYSTICAL_VIDEO) : null;
-
   return (
     <main className="fl">
       {/* Picks ₹ or $ before any price is painted. */}
@@ -91,7 +98,7 @@ export default function FreelancePage() {
           src={heroArt}
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
           placeholder="blur"
           className="fl-hero-bg"
@@ -102,21 +109,21 @@ export default function FreelancePage() {
             <span aria-hidden="true">◂</span> Portfolio
           </Link>
 
-          <p className="fl-eyebrow">Freelance · Anika Jain</p>
+          <p className="fl-eyebrow">AI agents &amp; SaaS · Anika Jain</p>
           <h1 className="fl-title">
-            Work <span className="fl-title-accent">with me</span>
+            Revenue-driving <span className="fl-title-accent">AI systems</span>
           </h1>
           <p className="fl-lede">
-            Websites, AI assistants and automations that win you
-            customers and save you hours.
+            I build AI agents and SaaS products for founders, and fix the
+            ones that aren&apos;t paying off yet.
           </p>
 
           <div className="fl-actions">
             <a href="#book" className="fl-cta">
-              Book a free call <span aria-hidden="true">▸</span>
+              Book a strategy call <span aria-hidden="true">▸</span>
             </a>
-            <a href="#packages" className="fl-cta" data-tone="ghost">
-              See packages <span aria-hidden="true">▾</span>
+            <a href="#work" className="fl-cta" data-tone="ghost">
+              See proven work <span aria-hidden="true">▾</span>
             </a>
             {WHATSAPP && (
               <a
@@ -129,61 +136,124 @@ export default function FreelancePage() {
                 WhatsApp <span aria-hidden="true">↗</span>
               </a>
             )}
-            <a href={`mailto:${EMAIL}`} className="fl-cta" data-tone="ghost">
-              Email me <span aria-hidden="true">↗</span>
+          </div>
+        </div>
+      </header>
+
+      {/* ---- Lead offers ------------------------------------------ */}
+      <section id="build" className="fl-section fl-section-show">
+        <Showcase />
+      </section>
+
+      {/* ---- Proven work ------------------------------------------ */}
+      <section id="work" className="fl-section band-sky">
+        <div className="fl-wrap">
+          <h2 className="fl-h2">Proven work</h2>
+          <p className="fl-intro">What I built, and what it changed.</p>
+
+          <ul className="fl-trips">
+            {cases.map((c) => {
+              const video = c.video ? youtubeEmbed(c.video) : null;
+              return (
+                <li key={c.client} id={`case-${c.scene}`} className="fl-trip">
+                  <div className="fl-trip-copy">
+                    <div className="fl-case-head">
+                      <p className="fl-client">{c.client}</p>
+                      <span className="fl-badge" data-tone={c.ongoing ? "ongoing" : undefined}>
+                        {c.ongoing ? "Ongoing client" : c.kind}
+                      </span>
+                    </div>
+                    <h3 className="fl-h3">{c.title}</h3>
+                    <p className="fl-stat">
+                      <span className="fl-stat-n">{c.stat}</span>{" "}
+                      <span className="fl-stat-l">{c.statLabel}</span>
+                    </p>
+                    <ul className="fl-tier-list">
+                      {[...(c.results ?? []), ...c.points].map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <CaseScene name={c.scene} />
+                  {video && (
+                    <div className="fl-video">
+                      <iframe
+                        src={video}
+                        title={`${c.client} project walkthrough`}
+                        loading="lazy"
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---- Own systems ------------------------------------------ */}
+      <section className="fl-section band-leaf">
+        <div className="fl-wrap">
+          <h2 className="fl-h2">My own AI systems</h2>
+          <OwnSystems />
+
+          <div className="fl-svc-cta">
+            <a href="#book" className="fl-pill">
+              Book a strategy call <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
+      </section>
 
-      </header>
-
-      {/* ---- Services --------------------------------------------- */}
+      {/* ---- Process ---------------------------------------------- */}
       <section className="fl-section band-paper">
         <div className="fl-wrap">
-          <div className="fl-head-row">
-            <div>
-              <h2 className="fl-h2">What I build</h2>
-              <p className="fl-intro">Pick one, or combine them.</p>
-            </div>
-            <CurrencyToggle />
-          </div>
-          <ol className="fl-services">
-            {layers.map((l) => (
-              <li key={l.n} className="glass-card fl-card">
-                <span className="fl-step-n">{l.n}</span>
-                <h3 className="fl-h3">{l.name}</h3>
-                <p className="fl-body">{l.line}</p>
-                <ul className="fl-svcs">
-                  {l.services.map((s) => (
-                    /* One line each: what it is and what it costs. The
-                       full description is on hover, for whoever wants it. */
-                    <li
-                      key={s.name}
-                      title={s.body}
-                      className="fl-svc-head"
-                      data-intl-only={s.intlOnly || undefined}
-                    >
-                      <span className="fl-svc-name">{s.name}</span>
-                      <span className="fl-svc-price">
-                        <Price from={s.from} monthly={s.monthly} fromUsd={s.fromUsd} monthlyUsd={s.monthlyUsd} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+          <h2 className="fl-h2">How I work</h2>
+          <ol className="fl-way">
+            {steps.map((s) => (
+              <li key={s.n}>
+                <span className="fl-way-stop" aria-hidden="true">
+                  {s.n}
+                </span>
+                <h3 className="fl-way-name">{s.name}</h3>
+                <p className="fl-body">{s.body}</p>
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ---- Additional services ---------------------------------- */}
+      <section id="services" className="fl-section band-sky">
+        <div className="fl-wrap">
+          <div className="fl-head-row">
+            <div>
+              <h2 className="fl-h2">Additional services</h2>
+              <p className="fl-intro">
+                Websites and smaller systems for local and service businesses.
+              </p>
+            </div>
+            <CurrencyToggle />
+          </div>
+          <ServiceGoals />
 
           <p className="fl-note">
-            Hosting, domain and WhatsApp/SMS message fees billed at actual cost.
+            Starting prices. Hosting, domain and WhatsApp/SMS message fees billed at actual cost.
           </p>
 
-          {/* Something to do once the list has been read. */}
-          <div className="fl-svc-cta">
-            <a href="#book" className="fl-ask" data-tone="solid">
-              Book a 15-min call <span aria-hidden="true">▸</span>
-            </a>
-            {WHATSAPP && (
+          {/* Packages stay folded: they are for a smaller buyer than the
+              one this page leads with. */}
+          <details id="packages" className="fl-more">
+            <summary>Packages: bundle and save about 15%</summary>
+            <div className="fl-more-body">
+              <PackagePicker email={EMAIL} whatsapp={WHATSAPP} />
+            </div>
+          </details>
+
+          {WHATSAPP && (
+            <div className="fl-svc-cta">
               <a
                 href={`https://wa.me/${WHATSAPP}`}
                 className="fl-ask"
@@ -193,109 +263,16 @@ export default function FreelancePage() {
               >
                 WhatsApp me <span aria-hidden="true">↗</span>
               </a>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ---- Packages --------------------------------------------- */}
-      <section id="packages" className="fl-section band-sky">
-        <div className="fl-wrap">
-          <div className="fl-head-row">
-            <div>
-              <h2 className="fl-h2">Packages</h2>
-              <p className="fl-intro">Where are you starting from? Bundles save ~15%.</p>
             </div>
-            <CurrencyToggle />
-          </div>
-          <PackagePicker email={EMAIL} whatsapp={WHATSAPP} />
-          <p className="fl-note">
-            Starting prices. Fixed quote after a free call.
-          </p>
-        </div>
-      </section>
-
-      {/* ---- Client work ------------------------------------------ */}
-      <section className="fl-section band-leaf">
-        <div className="fl-wrap">
-          <h2 className="fl-h2">Client work</h2>
-
-          <article className="glass-card fl-case">
-            <div className="fl-case-head">
-              <div>
-                <p className="fl-client">Mystical Numbers · India</p>
-                <h3 className="fl-h3">Website, paid class funnel &amp; automation</h3>
-              </div>
-              <span className="fl-badge">Live</span>
-            </div>
-
-            <p className="fl-body">
-              A paid-class business for a numerology &amp; tarot coach, running
-              without manual work.
-            </p>
-            <ul className="fl-tags">
-              <li>Website from scratch</li>
-              <li>Ad → Razorpay → WhatsApp funnel</li>
-              <li>Auto emails &amp; Sheets logging</li>
-              <li>Meta Pixel sales tracking</li>
-            </ul>
-
-            {video && (
-              <div className="fl-video">
-                <iframe
-                  src={video}
-                  title="Mystical Numbers project walkthrough"
-                  loading="lazy"
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            )}
-          </article>
-
-          <article className="glass-card fl-case">
-            <div className="fl-case-head">
-              <div>
-                <p className="fl-client">Australian client · Confidential</p>
-                <h3 className="fl-h3">AI agent optimisation</h3>
-              </div>
-              <span className="fl-badge" data-tone="ongoing">Ongoing</span>
-            </div>
-            <p className="fl-body">
-              Making a live AI agent more reliable, accurate and cheaper to run.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {/* ---- Process ---------------------------------------------- */}
-      <section className="fl-section band-paper">
-        <div className="fl-wrap">
-          <h2 className="fl-h2">How I work</h2>
-          <ol className="fl-steps">
-            {steps.map((s) => (
-              <li key={s.n}>
-                <span className="fl-step-n">{s.n}</span>
-                <h3 className="fl-h3">{s.name}</h3>
-                <p className="fl-body">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          )}
         </div>
       </section>
 
       {/* ---- FAQ -------------------------------------------------- */}
-      <section className="fl-section band-sky">
+      <section className="fl-section band-paper">
         <div className="fl-wrap">
           <h2 className="fl-h2">Questions</h2>
-          <div className="fl-faq">
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p className="fl-body">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqChat faqs={faqs} />
         </div>
       </section>
 
@@ -311,10 +288,12 @@ export default function FreelancePage() {
               its own day-and-time picker instead (SlotPicker). */}
           <div className="fl-book-copy">
             <p className="fl-eyebrow">Free · 15 minutes</p>
-            <h2 className="fl-title">Book a call</h2>
+            <h2 className="fl-title fl-book-title">
+              Book a strategy call to automate your workflow
+            </h2>
             <p className="fl-lede">
-              Tell me what you are building. If I am not the right fit, I
-              will say so on the call.
+              Bring the workflow or product that is costing you most. If I
+              am not the right fit, I will say so on the call.
             </p>
 
             <p className="fl-fallback">

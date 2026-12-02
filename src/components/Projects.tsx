@@ -36,7 +36,7 @@ const productionProjects: Project[] = [
     title: "MemNest",
     kicker: "Long-term memory for AI agents",
     description:
-      "A self-hostable memory engine for AI agents. Rather than returning chunks that merely resemble a query, it extracts atomic facts from raw content and decides how each one relates to what is already known — replacing, extending or reinforcing it — and a superseded fact is kept and stays traceable rather than deleted. Recall fuses lexical and vector search, packs the result to a token budget, and returns a trace saying what was dropped and why.",
+      "A self-hostable memory engine for AI agents. Rather than returning chunks that merely resemble a query, it extracts atomic facts from raw content and decides how each one relates to what is already known (replacing, extending or reinforcing it), and a superseded fact is kept and stays traceable rather than deleted. Recall fuses lexical and vector search, packs the result to a token budget, and returns a trace saying what was dropped and why.",
     tags: ["Atomic Fact Extraction", "Hybrid Retrieval", "pgvector + HNSW", "MCP Server", "Memory Lineage"],
     liveUrl: "https://memnest.anidoes.dev",
     codeUrl: "https://github.com/anidoesdev/MemNest.git",
@@ -445,7 +445,7 @@ export default function Projects() {
         <div className="max-w-xl mb-8">
           <h2 className="section-heading">Projects</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-fg">
-            {TOTAL} systems, end to end — retrieval, anomaly detection, model
+            {TOTAL} systems, end to end: retrieval, anomaly detection, model
             distillation, and multi-agent research. {DEPLOYED} deployed, all open source.
           </p>
         </div>
@@ -636,7 +636,7 @@ export default function Projects() {
                                 className="stage-arrow"
                                 data-side="left"
                                 onClick={() => step(-1)}
-                                aria-label={`Previous — ${onDemo ? "architecture diagram" : "demo video"}`}
+                                aria-label={`Previous: ${onDemo ? "architecture diagram" : "demo video"}`}
                               >
                                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                   <path
@@ -654,7 +654,7 @@ export default function Projects() {
                                 className="stage-arrow"
                                 data-side="right"
                                 onClick={() => step(1)}
-                                aria-label={`Next — ${onDemo ? "architecture diagram" : "demo video"}`}
+                                aria-label={`Next: ${onDemo ? "architecture diagram" : "demo video"}`}
                               >
                                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                   <path
